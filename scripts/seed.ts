@@ -215,18 +215,51 @@ async function main() {
     ON CONFLICT (patient_id) DO NOTHING
   `
 
-  // 5. Mediciones de Valentina (progreso últimos 5 meses)
-  console.log('\n📊 Cargando mediciones...')
+  // 5. Mediciones de Valentina con datos ISAK completos (progreso 5 meses)
+  console.log('\n📊 Cargando mediciones ISAK...')
+  // Δ anatomía estable, pliegues y perímetros bajan progresivamente con la pérdida de peso
   await sql`
-    INSERT INTO measurements
-      (patient_id, nutritionist_id, measured_at, weight_kg, height_cm, bmi,
-       body_fat_percentage, muscle_mass_kg, waist_circumference, hip_circumference)
-    VALUES
-      (${valentinaId}, ${annetteId}, '2026-01-15', 78.4, 165.0, 28.80, 34.2, 32.1, 88.0, 102.0),
-      (${valentinaId}, ${annetteId}, '2026-02-12', 76.9, 165.0, 28.26, 33.5, 32.4, 86.5, 100.5),
-      (${valentinaId}, ${annetteId}, '2026-03-10', 75.2, 165.0, 27.64, 32.8, 32.7, 85.0,  99.0),
-      (${valentinaId}, ${annetteId}, '2026-04-08', 73.8, 165.0, 27.12, 31.9, 33.1, 83.5,  97.5),
-      (${valentinaId}, ${annetteId}, '2026-05-06', 72.1, 165.0, 26.50, 30.8, 33.6, 82.0,  96.0)
+    INSERT INTO measurements (
+      patient_id, nutritionist_id, measured_at,
+      weight_kg, height_cm, bmi, body_fat_percentage, muscle_mass_kg,
+      waist_circumference, hip_circumference,
+      sitting_height_cm,
+      biacromial_diameter, thorax_transverse_diameter, thorax_ap_diameter,
+      bi_iliocristal_diameter, humeral_diameter, femoral_diameter,
+      head_circumference,
+      relaxed_arm_circumference, flexed_arm_circumference, forearm_circumference,
+      mesoesternal_thorax_circumference,
+      upper_thigh_circumference, medial_thigh_circumference, max_calf_circumference,
+      triceps_skinfold, subscapular_skinfold, supraspinal_skinfold,
+      abdominal_skinfold, medial_thigh_skinfold, calf_skinfold,
+      skinfold_sum_6,
+      measurement_method
+    ) VALUES
+      (${valentinaId}, ${annetteId}, '2026-01-15',
+       78.4, 165.0, 28.80, 34.2, 32.1, 88.0, 102.0,
+       86.0, 37.5, 27.0, 17.5, 29.0, 6.2, 8.8, 55.0,
+       33.5, 36.0, 27.5, 91.0, 62.0, 59.0, 40.0,
+       30.0, 28.0, 32.0, 38.0, 42.0, 28.0, 198.0, 'ISAK'),
+      (${valentinaId}, ${annetteId}, '2026-02-12',
+       76.9, 165.0, 28.26, 33.5, 32.4, 86.5, 100.5,
+       86.0, 37.5, 27.0, 17.5, 29.0, 6.2, 8.8, 55.0,
+       33.0, 35.5, 27.3, 90.5, 61.0, 58.0, 40.0,
+       29.0, 27.0, 31.0, 37.0, 41.0, 28.0, 193.0, 'ISAK'),
+      (${valentinaId}, ${annetteId}, '2026-03-10',
+       75.2, 165.0, 27.64, 32.8, 32.7, 85.0, 99.0,
+       86.0, 37.5, 27.0, 17.5, 29.0, 6.2, 8.8, 55.0,
+       32.5, 35.0, 27.2, 89.5, 60.0, 57.0, 39.5,
+       28.0, 26.0, 30.0, 36.0, 40.0, 27.0, 187.0, 'ISAK'),
+      (${valentinaId}, ${annetteId}, '2026-04-08',
+       73.8, 165.0, 27.12, 31.9, 33.1, 83.5, 97.5,
+       86.0, 37.5, 27.0, 17.5, 29.0, 6.2, 8.8, 55.0,
+       32.0, 34.5, 27.0, 89.0, 59.5, 56.0, 39.5,
+       27.0, 25.0, 28.0, 34.0, 39.0, 27.0, 180.0, 'ISAK'),
+      (${valentinaId}, ${annetteId}, '2026-05-06',
+       72.1, 165.0, 26.50, 30.8, 33.6, 82.0, 96.0,
+       86.0, 37.5, 27.0, 17.5, 29.0, 6.2, 8.8, 55.0,
+       31.5, 34.0, 27.0, 88.0, 58.0, 55.0, 39.0,
+       26.0, 24.0, 27.0, 32.0, 37.0, 26.0, 172.0, 'ISAK')
     ON CONFLICT DO NOTHING
   `
 
