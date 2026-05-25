@@ -359,11 +359,18 @@ export default async function PatientDetailPage({
         <TabsContent value="plans" className="pt-4">
           <div className="flex justify-between mb-4">
             <h3 className="font-semibold text-gray-900">Planes del Paciente</h3>
-            <Link href="/nutritionist/plans">
-              <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
-                Gestionar planes
-              </Button>
-            </Link>
+            <div className="flex gap-2">
+              <Link href={`/nutritionist/patients/${id}/plans/new-quantitative`}>
+                <Button size="sm" variant="outline" className="border-green-200 text-green-700">
+                  Plan Cuantitativo
+                </Button>
+              </Link>
+              <Link href="/nutritionist/plans">
+                <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+                  Gestionar planes
+                </Button>
+              </Link>
+            </div>
           </div>
           {mealPlans.length === 0 ? (
             <EmptyState

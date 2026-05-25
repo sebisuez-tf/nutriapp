@@ -331,6 +331,22 @@ export const exchangeFoods = pgTable(
   ]
 )
 
+export const quantitativeDistributions = pgTable(
+  'quantitative_distributions',
+  {
+    id: uuid('id').primaryKey().default(sql`uuid_generate_v4()`),
+    meal_plan_id: uuid('meal_plan_id')
+      .notNull()
+      .references(() => mealPlans.id, { onDelete: 'cascade' }),
+    group_code: text('group_code').notNull(),
+    meal_name: text('meal_name').notNull(),
+    exchange_count: numeric('exchange_count', { precision: 5, scale: 1 }).notNull().default('0'),
+    sort_order: integer('sort_order').notNull().default(0),
+    created_at: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('quant_dist_plan_id_idx').on(t.meal_plan_id)]
+)
+
 export const mealPlans = pgTable(
   'meal_plans',
   {
@@ -353,6 +369,12 @@ export const mealPlans = pgTable(
     notes: text('notes'),
     valid_from: date('valid_from'),
     valid_until: date('valid_until'),
+    plan_type: text('plan_type').notNull().default('free_form'),
+    mb_kcal: integer('mb_kcal'),
+    vct_kcal: integer('vct_kcal'),
+    activity_factor: numeric('activity_factor', { precision: 4, scale: 3 }),
+    hc_g_per_kg: numeric('hc_g_per_kg', { precision: 4, scale: 2 }),
+    pr_g_per_kg: numeric('pr_g_per_kg', { precision: 4, scale: 2 }),
     created_at: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updated_at: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -774,6 +796,7 @@ export const mealPlansRelations = relations(mealPlans, ({ one, many }) => ({
     references: [patients.id],
   }),
   slots: many(mealSlots),
+  distributions: many(quantitativeDistributions),
 }))
 
 export const mealSlotsRelations = relations(mealSlots, ({ one, many }) => ({
@@ -951,6 +974,13 @@ export const exchangeFoodsRelations = relations(exchangeFoods, ({ one }) => ({
   }),
 }))
 
+export const quantitativeDistributionsRelations = relations(quantitativeDistributions, ({ one }) => ({
+  mealPlan: one(mealPlans, {
+    fields: [quantitativeDistributions.meal_plan_id],
+    references: [mealPlans.id],
+  }),
+}))
+
 // ─── Inferred Types ───────────────────────────────────────────────────────────
 
 export type Profile = typeof profiles.$inferSelect
@@ -1027,3 +1057,6 @@ export type NewExchangeGroup = typeof exchangeGroups.$inferInsert
 
 export type ExchangeFood = typeof exchangeFoods.$inferSelect
 export type NewExchangeFood = typeof exchangeFoods.$inferInsert
+
+export type QuantitativeDistribution = typeof quantitativeDistributions.$inferSelect
+export type NewQuantitativeDistribution = typeof quantitativeDistributions.$inferInsert
