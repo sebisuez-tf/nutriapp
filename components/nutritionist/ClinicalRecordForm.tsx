@@ -20,6 +20,11 @@ interface ClinicalRecordFormProps {
 
 export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecordFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // Array fields managed as comma-separated strings outside react-hook-form
+  const [pathologiesStr, setPathologiesStr] = useState(existingRecord?.pathologies?.join(', ') ?? '')
+  const [allergiesStr, setAllergiesStr] = useState(existingRecord?.allergies?.join(', ') ?? '')
+  const [intolerancesStr, setIntolerancesStr] = useState(existingRecord?.intolerances?.join(', ') ?? '')
+  const [secondaryObjectivesStr, setSecondaryObjectivesStr] = useState(existingRecord?.secondary_objectives?.join(', ') ?? '')
 
   const { register, handleSubmit, setValue } = useForm<ClinicalRecordInput>({
     resolver: zodResolver(clinicalRecordSchema),
@@ -61,6 +66,11 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
         }
       }
     })
+    // Array fields managed with local state
+    if (pathologiesStr.trim()) fd.append('pathologies', pathologiesStr)
+    if (allergiesStr.trim()) fd.append('allergies', allergiesStr)
+    if (intolerancesStr.trim()) fd.append('intolerances', intolerancesStr)
+    if (secondaryObjectivesStr.trim()) fd.append('secondary_objectives', secondaryObjectivesStr)
 
     const result = await saveClinicalRecordAction(patientId, fd)
     setIsSubmitting(false)
@@ -99,6 +109,36 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
           <div>
             <Label>Medicamentos actuales</Label>
             <Input {...register('medications')} className="mt-1" placeholder="Listar medicamentos..." />
+          </div>
+          <div>
+            <Label>Patologías</Label>
+            <Input
+              className="mt-1"
+              placeholder="Ej: Diabetes tipo 2, Hipertensión (separadas por coma)"
+              value={pathologiesStr}
+              onChange={(e) => setPathologiesStr(e.target.value)}
+            />
+            <p className="mt-0.5 text-xs text-gray-400">Separar con comas</p>
+          </div>
+          <div>
+            <Label>Alergias alimentarias</Label>
+            <Input
+              className="mt-1"
+              placeholder="Ej: Maní, mariscos, gluten"
+              value={allergiesStr}
+              onChange={(e) => setAllergiesStr(e.target.value)}
+            />
+            <p className="mt-0.5 text-xs text-gray-400">Separar con comas</p>
+          </div>
+          <div>
+            <Label>Intolerancias</Label>
+            <Input
+              className="mt-1"
+              placeholder="Ej: Lactosa, fructosa"
+              value={intolerancesStr}
+              onChange={(e) => setIntolerancesStr(e.target.value)}
+            />
+            <p className="mt-0.5 text-xs text-gray-400">Separar con comas</p>
           </div>
         </div>
       </div>
@@ -240,6 +280,25 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
               {...register('main_objective')}
               className="mt-1"
               placeholder="Ej: Bajar de peso, ganar masa muscular..."
+            />
+          </div>
+          <div>
+            <Label>Objetivos secundarios</Label>
+            <Input
+              className="mt-1"
+              placeholder="Ej: Mejorar energía, reducir inflamación"
+              value={secondaryObjectivesStr}
+              onChange={(e) => setSecondaryObjectivesStr(e.target.value)}
+            />
+            <p className="mt-0.5 text-xs text-gray-400">Separar con comas</p>
+          </div>
+          <div>
+            <Label>Historial deportivo</Label>
+            <Textarea
+              {...register('sport_history')}
+              className="mt-1"
+              rows={2}
+              placeholder="Deportes practicados anteriormente, lesiones previas..."
             />
           </div>
           <div>
