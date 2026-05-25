@@ -235,6 +235,44 @@ export const measurements = pgTable(
     abdominal_skinfold: numeric('abdominal_skinfold', { precision: 5, scale: 1 }),
     suprailiac_skinfold: numeric('suprailiac_skinfold', { precision: 5, scale: 1 }),
     thigh_skinfold: numeric('thigh_skinfold', { precision: 5, scale: 1 }),
+    // ISAK basic
+    sitting_height_cm: numeric('sitting_height_cm', { precision: 5, scale: 1 }),
+    // Diameters (cm) — ISAK
+    biacromial_diameter: numeric('biacromial_diameter', { precision: 5, scale: 2 }),
+    thorax_transverse_diameter: numeric('thorax_transverse_diameter', { precision: 5, scale: 2 }),
+    thorax_ap_diameter: numeric('thorax_ap_diameter', { precision: 5, scale: 2 }),
+    bi_iliocristal_diameter: numeric('bi_iliocristal_diameter', { precision: 5, scale: 2 }),
+    humeral_diameter: numeric('humeral_diameter', { precision: 5, scale: 2 }),
+    femoral_diameter: numeric('femoral_diameter', { precision: 5, scale: 2 }),
+    // Circumferences — additional ISAK (existing: waist, hip, arm, thigh, calf, chest)
+    head_circumference: numeric('head_circumference', { precision: 5, scale: 1 }),
+    relaxed_arm_circumference: numeric('relaxed_arm_circumference', { precision: 5, scale: 1 }),
+    flexed_arm_circumference: numeric('flexed_arm_circumference', { precision: 5, scale: 1 }),
+    forearm_circumference: numeric('forearm_circumference', { precision: 5, scale: 1 }),
+    mesoesternal_thorax_circumference: numeric('mesoesternal_thorax_circumference', { precision: 5, scale: 1 }),
+    upper_thigh_circumference: numeric('upper_thigh_circumference', { precision: 5, scale: 1 }),
+    medial_thigh_circumference: numeric('medial_thigh_circumference', { precision: 5, scale: 1 }),
+    max_calf_circumference: numeric('max_calf_circumference', { precision: 5, scale: 1 }),
+    // Skinfolds — additional ISAK (existing: triceps, subscapular, abdominal, suprailiac, thigh)
+    supraspinal_skinfold: numeric('supraspinal_skinfold', { precision: 5, scale: 1 }),
+    medial_thigh_skinfold: numeric('medial_thigh_skinfold', { precision: 5, scale: 1 }),
+    calf_skinfold: numeric('calf_skinfold', { precision: 5, scale: 1 }),
+    // Computed 5-mass results (Kerr fractionation) — stored after calculation
+    skin_mass_kg: numeric('skin_mass_kg', { precision: 5, scale: 3 }),
+    skin_mass_pct: numeric('skin_mass_pct', { precision: 5, scale: 2 }),
+    adipose_mass_kg: numeric('adipose_mass_kg', { precision: 5, scale: 3 }),
+    adipose_mass_pct: numeric('adipose_mass_pct', { precision: 5, scale: 2 }),
+    muscle_mass_isak_kg: numeric('muscle_mass_isak_kg', { precision: 5, scale: 3 }),
+    muscle_mass_isak_pct: numeric('muscle_mass_isak_pct', { precision: 5, scale: 2 }),
+    residual_mass_kg: numeric('residual_mass_kg', { precision: 5, scale: 3 }),
+    residual_mass_pct: numeric('residual_mass_pct', { precision: 5, scale: 2 }),
+    bone_mass_isak_kg: numeric('bone_mass_isak_kg', { precision: 5, scale: 3 }),
+    bone_mass_isak_pct: numeric('bone_mass_isak_pct', { precision: 5, scale: 2 }),
+    mass_sum_kg: numeric('mass_sum_kg', { precision: 5, scale: 3 }),
+    adipose_z_score: numeric('adipose_z_score', { precision: 5, scale: 3 }),
+    muscle_z_score: numeric('muscle_z_score', { precision: 5, scale: 3 }),
+    skinfold_sum_6: numeric('skinfold_sum_6', { precision: 6, scale: 2 }),
+    im_o_index: numeric('im_o_index', { precision: 5, scale: 3 }),
     metabolic_age: integer('metabolic_age'),
     basal_metabolic_rate: integer('basal_metabolic_rate'),
     notes: text('notes'),
@@ -245,6 +283,51 @@ export const measurements = pgTable(
     index('measurements_patient_id_idx').on(t.patient_id),
     index('measurements_nutritionist_id_idx').on(t.nutritionist_id),
     index('measurements_measured_at_idx').on(t.measured_at),
+  ]
+)
+
+export const argorefReference = pgTable('argoref_reference', {
+  id: uuid('id').primaryKey().default(sql`uuid_generate_v4()`),
+  sex: patientSexEnum('sex').notNull(),   // 'male' | 'female'
+  mass_type: text('mass_type').notNull(), // 'adipose' | 'muscle' | 'residual' | 'bone' | 'skin'
+  unit: text('unit').notNull(),           // 'kg' | 'pct'
+  mean: numeric('mean', { precision: 6, scale: 3 }).notNull(),
+  std_dev: numeric('std_dev', { precision: 6, scale: 3 }).notNull(),
+  p5: numeric('p5', { precision: 6, scale: 3 }),
+  p15: numeric('p15', { precision: 6, scale: 3 }),
+  p25: numeric('p25', { precision: 6, scale: 3 }),
+  p50: numeric('p50', { precision: 6, scale: 3 }),
+  p75: numeric('p75', { precision: 6, scale: 3 }),
+  p85: numeric('p85', { precision: 6, scale: 3 }),
+  p95: numeric('p95', { precision: 6, scale: 3 }),
+})
+
+export const exchangeGroups = pgTable('exchange_groups', {
+  id: uuid('id').primaryKey().default(sql`uuid_generate_v4()`),
+  code: text('code').notNull().unique(),
+  name: text('name').notNull(),
+  display_order: integer('display_order').notNull().default(0),
+  carbs_g: numeric('carbs_g', { precision: 5, scale: 2 }).notNull(),
+  protein_g: numeric('protein_g', { precision: 5, scale: 2 }).notNull(),
+  fat_g: numeric('fat_g', { precision: 5, scale: 2 }).notNull(),
+  kcal: numeric('kcal', { precision: 6, scale: 2 }).notNull(),
+  notes: text('notes'),
+})
+
+export const exchangeFoods = pgTable(
+  'exchange_foods',
+  {
+    id: uuid('id').primaryKey().default(sql`uuid_generate_v4()`),
+    group_id: uuid('group_id')
+      .notNull()
+      .references(() => exchangeGroups.id, { onDelete: 'cascade' }),
+    food_name: text('food_name').notNull(),
+    portion_description: text('portion_description').notNull(),
+    portion_grams: numeric('portion_grams', { precision: 6, scale: 1 }),
+    notes: text('notes'),
+  },
+  (t) => [
+    index('exchange_foods_group_id_idx').on(t.group_id),
   ]
 )
 
@@ -857,6 +940,17 @@ export const nutritionistCoordinatorsRelations = relations(nutritionistCoordinat
   }),
 }))
 
+export const exchangeGroupsRelations = relations(exchangeGroups, ({ many }) => ({
+  foods: many(exchangeFoods),
+}))
+
+export const exchangeFoodsRelations = relations(exchangeFoods, ({ one }) => ({
+  group: one(exchangeGroups, {
+    fields: [exchangeFoods.group_id],
+    references: [exchangeGroups.id],
+  }),
+}))
+
 // ─── Inferred Types ───────────────────────────────────────────────────────────
 
 export type Profile = typeof profiles.$inferSelect
@@ -924,3 +1018,12 @@ export type NewPatientGroupMember = typeof patientGroupMembers.$inferInsert
 
 export type NutritionistCoordinator = typeof nutritionistCoordinators.$inferSelect
 export type NewNutritionistCoordinator = typeof nutritionistCoordinators.$inferInsert
+
+export type ArgorefReference = typeof argorefReference.$inferSelect
+export type NewArgorefReference = typeof argorefReference.$inferInsert
+
+export type ExchangeGroup = typeof exchangeGroups.$inferSelect
+export type NewExchangeGroup = typeof exchangeGroups.$inferInsert
+
+export type ExchangeFood = typeof exchangeFoods.$inferSelect
+export type NewExchangeFood = typeof exchangeFoods.$inferInsert

@@ -4,6 +4,7 @@ import {
   getUpcomingAppointments,
   getRecentMeasurements,
   getPatientsWithExpiringAccess,
+  getMeasurementsThisMonth,
 } from '@/lib/db/queries/nutritionist'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { EmptyState } from '@/components/shared/EmptyState'
@@ -19,6 +20,7 @@ import {
   UserPlus,
   Activity,
   FileText,
+  Scale,
 } from 'lucide-react'
 
 export default async function NutritionistDashboardPage() {
@@ -29,12 +31,13 @@ export default async function NutritionistDashboardPage() {
     return <div>Perfil de nutricionista no encontrado</div>
   }
 
-  const [patientCount, upcomingAppointments, recentMeasurements, expiringPatients] =
+  const [patientCount, upcomingAppointments, recentMeasurements, expiringPatients, measurementsThisMonth] =
     await Promise.all([
       getPatientCount(nutritionistId),
       getUpcomingAppointments(nutritionistId, 7),
       getRecentMeasurements(nutritionistId, 5),
       getPatientsWithExpiringAccess(nutritionistId, 7),
+      getMeasurementsThisMonth(nutritionistId),
     ])
 
   const todayAppointments = upcomingAppointments.filter((a) => {
@@ -83,7 +86,7 @@ export default async function NutritionistDashboardPage() {
       )}
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
@@ -115,7 +118,20 @@ export default async function NutritionistDashboardPage() {
         <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-gray-500">Vencimientos próximos</p>
+              <p className="text-xs text-gray-500">Mediciones (mes)</p>
+              <p className="mt-1 text-2xl font-bold text-gray-900">{measurementsThisMonth}</p>
+              <p className="text-xs text-gray-400">Este mes</p>
+            </div>
+            <div className="rounded-full bg-purple-50 p-3">
+              <Scale className="h-5 w-5 text-purple-600" />
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs text-gray-500">Vencimientos</p>
               <p className="mt-1 text-2xl font-bold text-gray-900">
                 {expiringPatients.length}
               </p>
@@ -185,9 +201,9 @@ export default async function NutritionistDashboardPage() {
         <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold text-gray-900">Mediciones Recientes</h2>
-            <Link href="/nutritionist/patients">
+            <Link href="/nutritionist/anthropometry">
               <Button variant="ghost" size="sm">
-                Ver pacientes
+                Ver todas
               </Button>
             </Link>
           </div>
@@ -195,7 +211,7 @@ export default async function NutritionistDashboardPage() {
             <EmptyState
               icon={<Activity className="h-6 w-6" />}
               title="Sin mediciones registradas"
-              description="Las mediciones de tus pacientes aparecerán aquí"
+              description="Las mediciones ISAK de tus pacientes aparecerán aquí"
             />
           ) : (
             <div className="space-y-2">
@@ -245,16 +261,16 @@ export default async function NutritionistDashboardPage() {
               <span className="text-xs">Agendar turno</span>
             </Button>
           </Link>
-          <Link href="/nutritionist/plans">
+          <Link href="/nutritionist/plans/new">
             <Button variant="outline" className="h-auto w-full flex-col gap-2 py-4">
               <FileText className="h-5 w-5 text-purple-600" />
               <span className="text-xs">Nuevo plan</span>
             </Button>
           </Link>
-          <Link href="/nutritionist/patients">
+          <Link href="/nutritionist/anthropometry">
             <Button variant="outline" className="h-auto w-full flex-col gap-2 py-4">
-              <Activity className="h-5 w-5 text-orange-600" />
-              <span className="text-xs">Medición</span>
+              <Scale className="h-5 w-5 text-orange-600" />
+              <span className="text-xs">Nueva medición</span>
             </Button>
           </Link>
         </div>

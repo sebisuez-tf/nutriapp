@@ -125,6 +125,24 @@ export async function getRecentMeasurements(nutritionistId: string, limit = 10) 
   return result
 }
 
+export async function getMeasurementsThisMonth(nutritionistId: string) {
+  const start = new Date()
+  start.setDate(1)
+  start.setHours(0, 0, 0, 0)
+
+  const result = await db
+    .select({ count: count() })
+    .from(measurements)
+    .where(
+      and(
+        eq(measurements.nutritionist_id, nutritionistId),
+        gte(measurements.created_at, start)
+      )
+    )
+
+  return result[0]?.count ?? 0
+}
+
 export async function getPatientsWithExpiringAccess(nutritionistId: string, daysAhead = 7) {
   const now = new Date()
   const future = new Date(now.getTime() + daysAhead * 24 * 60 * 60 * 1000)
@@ -170,6 +188,42 @@ export async function getAllAppointmentsByNutritionistId(nutritionistId: string)
     .orderBy(appointments.scheduled_at)
 
   return result
+}
+
+export async function getPatientsWithLastMeasurement(nutritionistId: string) {
+  const allPatients = await db
+    .select({
+      id: patients.id,
+      first_name: patients.first_name,
+      last_name: patients.last_name,
+      sex: patients.sex,
+      date_of_birth: patients.date_of_birth,
+      is_active: patients.is_active,
+    })
+    .from(patients)
+    .where(and(eq(patients.nutritionist_id, nutritionistId), eq(patients.is_active, true)))
+    .orderBy(patients.last_name, patients.first_name)
+
+  const withMeasurements = await Promise.all(
+    allPatients.map(async (p) => {
+      const lastMeasurement = await db
+        .select({
+          id: measurements.id,
+          measured_at: measurements.measured_at,
+          weight_kg: measurements.weight_kg,
+          body_fat_percentage: measurements.body_fat_percentage,
+          muscle_mass_kg: measurements.muscle_mass_kg,
+        })
+        .from(measurements)
+        .where(eq(measurements.patient_id, p.id))
+        .orderBy(sql`${measurements.measured_at} DESC`)
+        .limit(1)
+
+      return { ...p, lastMeasurement: lastMeasurement[0] ?? null, measurementCount: 0 }
+    })
+  )
+
+  return withMeasurements
 }
 
 export async function getNutritionistWithProfile(nutritionistId: string) {
