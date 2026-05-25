@@ -7,6 +7,7 @@ import {
   getAppointmentsByPatientId,
   getDocumentsByPatientId,
 } from '@/lib/db/queries/patient'
+import { getMeasurementsByPatientIdWithISAK } from '@/lib/actions/measurements'
 import { notFound } from 'next/navigation'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -35,12 +36,13 @@ export default async function PatientDetailPage({
   const { id } = await params
   await requireRole(['nutritionist', 'super_admin'])
 
-  const [patientData, measurements, mealPlans, appointments, documents] = await Promise.all([
+  const [patientData, measurements, mealPlans, appointments, documents, isakMeasurements] = await Promise.all([
     getPatientWithClinicalRecord(id),
     getMeasurementsByPatientId(id),
     getMealPlansByPatientId(id),
     getAppointmentsByPatientId(id),
     getDocumentsByPatientId(id),
+    getMeasurementsByPatientIdWithISAK(id),
   ])
 
   if (!patientData) notFound()
@@ -89,10 +91,11 @@ export default async function PatientDetailPage({
       </div>
 
       <Tabs defaultValue="summary">
-        <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6">
+        <TabsList className="grid w-full grid-cols-4 sm:grid-cols-7">
           <TabsTrigger value="summary">Resumen</TabsTrigger>
           <TabsTrigger value="clinical">Historia</TabsTrigger>
           <TabsTrigger value="measurements">Mediciones</TabsTrigger>
+          <TabsTrigger value="anthropometry">Antropometría</TabsTrigger>
           <TabsTrigger value="plans">Planes</TabsTrigger>
           <TabsTrigger value="appointments">Turnos</TabsTrigger>
           <TabsTrigger value="documents">Documentos</TabsTrigger>
@@ -291,6 +294,65 @@ export default async function PatientDetailPage({
               </div>
             </div>
           )}
+        </TabsContent>
+
+        {/* Anthropometry ISAK Tab */}
+        <TabsContent value="anthropometry" className="pt-4">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-semibold text-gray-900">Antropometría ISAK</h3>
+              <Link href={`/nutritionist/patients/${id}/anthropometry`}>
+                <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+                  <Activity className="mr-1 h-3.5 w-3.5" />
+                  Ver evaluación completa
+                </Button>
+              </Link>
+            </div>
+
+            {isakMeasurements.filter((m) => m.adipose_mass_kg !== null).length === 0 ? (
+              <EmptyState
+                icon={<Activity className="h-6 w-6" />}
+                title="Sin evaluaciones ISAK"
+                description="Registrá la primera evaluación ISAK para ver la composición corporal del paciente."
+                action={{
+                  label: 'Nueva evaluación ISAK',
+                  href: `/nutritionist/patients/${id}/anthropometry`,
+                }}
+              />
+            ) : (
+              <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm overflow-x-auto">
+                <h4 className="mb-3 text-sm font-medium text-gray-700">Últimas 3 evaluaciones ISAK</h4>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-100">
+                      <th className="pb-2 text-left text-xs font-medium text-gray-500">Fecha</th>
+                      <th className="pb-2 text-right text-xs font-medium text-gray-500">Peso (kg)</th>
+                      <th className="pb-2 text-right text-xs font-medium text-gray-500">Σ6P (mm)</th>
+                      <th className="pb-2 text-right text-xs font-medium text-gray-500">M. adiposa (%)</th>
+                      <th className="pb-2 text-right text-xs font-medium text-gray-500">M. muscular (%)</th>
+                      <th className="pb-2 text-right text-xs font-medium text-gray-500">IM:O</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...isakMeasurements]
+                      .filter((m) => m.adipose_mass_kg !== null)
+                      .slice(-3)
+                      .reverse()
+                      .map((m) => (
+                        <tr key={m.id} className="border-b border-gray-50">
+                          <td className="py-2">{formatDate(m.measured_at)}</td>
+                          <td className="py-2 text-right">{m.weight_kg ? parseFloat(m.weight_kg).toFixed(1) : '—'}</td>
+                          <td className="py-2 text-right">{m.skinfold_sum_6 ? parseFloat(m.skinfold_sum_6).toFixed(1) : '—'}</td>
+                          <td className="py-2 text-right">{m.adipose_mass_pct ? parseFloat(m.adipose_mass_pct).toFixed(1) + '%' : '—'}</td>
+                          <td className="py-2 text-right">{m.muscle_mass_isak_pct ? parseFloat(m.muscle_mass_isak_pct).toFixed(1) + '%' : '—'}</td>
+                          <td className="py-2 text-right">{m.im_o_index ? parseFloat(m.im_o_index).toFixed(2) : '—'}</td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         </TabsContent>
 
         {/* Plans Tab */}

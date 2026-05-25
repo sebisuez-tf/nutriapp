@@ -2,12 +2,17 @@
 
 import { db } from '@/lib/db'
 import { measurements, auditLogs } from '@/lib/db/schema'
-import { eq } from 'drizzle-orm'
+import { eq, asc } from 'drizzle-orm'
 import { measurementSchema } from '@/lib/validations/measurement'
 import { requireRole } from '@/lib/actions/auth'
 import { revalidatePath } from 'next/cache'
 import { calculateBMI } from '@/lib/utils'
 import type { ActionResult } from '@/types'
+import {
+  calculateFiveMasses,
+  calculateSkinfoldSum6,
+  type ISAKMeasurements,
+} from '@/lib/anthropometry/calculator'
 
 export async function createMeasurementAction(
   patientId: string,
@@ -141,6 +146,196 @@ export async function createMeasurementAction(
     return { success: false, error: 'Error guardando medición' }
   }
 }
+
+// ─── ISAK Measurement Action ──────────────────────────────────────────────────
+
+function parseOptionalFloat(fd: FormData, key: string): number | undefined {
+  const val = fd.get(key)
+  if (!val || val === '') return undefined
+  const n = parseFloat(val as string)
+  return isNaN(n) ? undefined : n
+}
+
+export async function createISAKMeasurementAction(
+  patientId: string,
+  formData: FormData
+): Promise<ActionResult<string>> {
+  const current = await requireRole(['nutritionist', 'super_admin'])
+  const nutritionistId = current.nutritionist?.id
+
+  if (!nutritionistId) {
+    return { success: false, error: 'Nutricionista no encontrado' }
+  }
+
+  const rawSex = (formData.get('patient_sex') as string) ?? ''
+  const sex: 'male' | 'female' = rawSex === 'male' ? 'male' : 'female'
+
+  const weight_kg = parseOptionalFloat(formData, 'weight_kg')
+  const height_cm = parseOptionalFloat(formData, 'height_cm')
+
+  if (!weight_kg || !height_cm) {
+    return { success: false, error: 'Peso y talla son requeridos' }
+  }
+
+  const raw = {
+    measured_at: formData.get('measured_at') as string,
+    weight_kg,
+    height_cm,
+    sitting_height_cm: parseOptionalFloat(formData, 'sitting_height_cm'),
+    measurement_method: (formData.get('measurement_method') as string) || 'ISAK',
+    notes: (formData.get('notes') as string) || undefined,
+    // Diameters
+    biacromial_diameter: parseOptionalFloat(formData, 'biacromial_diameter'),
+    thorax_transverse_diameter: parseOptionalFloat(formData, 'thorax_transverse_diameter'),
+    thorax_ap_diameter: parseOptionalFloat(formData, 'thorax_ap_diameter'),
+    bi_iliocristal_diameter: parseOptionalFloat(formData, 'bi_iliocristal_diameter'),
+    humeral_diameter: parseOptionalFloat(formData, 'humeral_diameter'),
+    femoral_diameter: parseOptionalFloat(formData, 'femoral_diameter'),
+    // Circumferences
+    head_circumference: parseOptionalFloat(formData, 'head_circumference'),
+    relaxed_arm_circumference: parseOptionalFloat(formData, 'relaxed_arm_circumference'),
+    flexed_arm_circumference: parseOptionalFloat(formData, 'flexed_arm_circumference'),
+    forearm_circumference: parseOptionalFloat(formData, 'forearm_circumference'),
+    mesoesternal_thorax_circumference: parseOptionalFloat(formData, 'mesoesternal_thorax_circumference'),
+    waist_circumference: parseOptionalFloat(formData, 'waist_circumference'),
+    hip_circumference: parseOptionalFloat(formData, 'hip_circumference'),
+    upper_thigh_circumference: parseOptionalFloat(formData, 'upper_thigh_circumference'),
+    medial_thigh_circumference: parseOptionalFloat(formData, 'medial_thigh_circumference'),
+    max_calf_circumference: parseOptionalFloat(formData, 'max_calf_circumference'),
+    chest_circumference: parseOptionalFloat(formData, 'chest_circumference'),
+    // Skinfolds
+    triceps_skinfold: parseOptionalFloat(formData, 'triceps_skinfold'),
+    subscapular_skinfold: parseOptionalFloat(formData, 'subscapular_skinfold'),
+    supraspinal_skinfold: parseOptionalFloat(formData, 'supraspinal_skinfold'),
+    abdominal_skinfold: parseOptionalFloat(formData, 'abdominal_skinfold'),
+    medial_thigh_skinfold: parseOptionalFloat(formData, 'medial_thigh_skinfold'),
+    calf_skinfold: parseOptionalFloat(formData, 'calf_skinfold'),
+  }
+
+  const parsed = measurementSchema.safeParse(raw)
+  if (!parsed.success) {
+    return { success: false, error: parsed.error.issues[0]?.message ?? 'Datos inválidos' }
+  }
+
+  try {
+    // BMI
+    const bmi = calculateBMI(weight_kg, height_cm)
+
+    // Build ISAKMeasurements object for calculator
+    const isakMeasurements: ISAKMeasurements = {
+      weight_kg,
+      height_cm,
+      sitting_height_cm: parsed.data.sitting_height_cm,
+      biacromial_diameter: parsed.data.biacromial_diameter,
+      thorax_transverse_diameter: parsed.data.thorax_transverse_diameter,
+      thorax_ap_diameter: parsed.data.thorax_ap_diameter,
+      bi_iliocristal_diameter: parsed.data.bi_iliocristal_diameter,
+      humeral_diameter: parsed.data.humeral_diameter,
+      femoral_diameter: parsed.data.femoral_diameter,
+      head_circumference: parsed.data.head_circumference,
+      relaxed_arm_circumference: parsed.data.relaxed_arm_circumference,
+      flexed_arm_circumference: parsed.data.flexed_arm_circumference,
+      forearm_circumference: parsed.data.forearm_circumference,
+      mesoesternal_thorax_circumference: parsed.data.mesoesternal_thorax_circumference,
+      waist_circumference: parsed.data.waist_circumference,
+      hip_circumference: parsed.data.hip_circumference,
+      upper_thigh_circumference: parsed.data.upper_thigh_circumference,
+      medial_thigh_circumference: parsed.data.medial_thigh_circumference,
+      max_calf_circumference: parsed.data.max_calf_circumference,
+      chest_circumference: parsed.data.chest_circumference,
+      triceps_skinfold: parsed.data.triceps_skinfold,
+      subscapular_skinfold: parsed.data.subscapular_skinfold,
+      supraspinal_skinfold: parsed.data.supraspinal_skinfold,
+      abdominal_skinfold: parsed.data.abdominal_skinfold,
+      medial_thigh_skinfold: parsed.data.medial_thigh_skinfold,
+      calf_skinfold: parsed.data.calf_skinfold,
+    }
+
+    // 5-mass fractionation
+    const fiveMasses = calculateFiveMasses(isakMeasurements, sex)
+    const skinfoldSum6 = calculateSkinfoldSum6(isakMeasurements)
+
+    const [newMeasurement] = await db
+      .insert(measurements)
+      .values({
+        patient_id: patientId,
+        nutritionist_id: nutritionistId,
+        measured_at: parsed.data.measured_at,
+        weight_kg: weight_kg.toString(),
+        height_cm: height_cm.toString(),
+        bmi: bmi?.toString(),
+        sitting_height_cm: parsed.data.sitting_height_cm?.toString(),
+        measurement_method: parsed.data.measurement_method ?? 'ISAK',
+        notes: parsed.data.notes,
+        // Diameters
+        biacromial_diameter: parsed.data.biacromial_diameter?.toString(),
+        thorax_transverse_diameter: parsed.data.thorax_transverse_diameter?.toString(),
+        thorax_ap_diameter: parsed.data.thorax_ap_diameter?.toString(),
+        bi_iliocristal_diameter: parsed.data.bi_iliocristal_diameter?.toString(),
+        humeral_diameter: parsed.data.humeral_diameter?.toString(),
+        femoral_diameter: parsed.data.femoral_diameter?.toString(),
+        // Circumferences
+        head_circumference: parsed.data.head_circumference?.toString(),
+        relaxed_arm_circumference: parsed.data.relaxed_arm_circumference?.toString(),
+        flexed_arm_circumference: parsed.data.flexed_arm_circumference?.toString(),
+        forearm_circumference: parsed.data.forearm_circumference?.toString(),
+        mesoesternal_thorax_circumference: parsed.data.mesoesternal_thorax_circumference?.toString(),
+        waist_circumference: parsed.data.waist_circumference?.toString(),
+        hip_circumference: parsed.data.hip_circumference?.toString(),
+        upper_thigh_circumference: parsed.data.upper_thigh_circumference?.toString(),
+        medial_thigh_circumference: parsed.data.medial_thigh_circumference?.toString(),
+        max_calf_circumference: parsed.data.max_calf_circumference?.toString(),
+        chest_circumference: parsed.data.chest_circumference?.toString(),
+        // Skinfolds
+        triceps_skinfold: parsed.data.triceps_skinfold?.toString(),
+        subscapular_skinfold: parsed.data.subscapular_skinfold?.toString(),
+        supraspinal_skinfold: parsed.data.supraspinal_skinfold?.toString(),
+        abdominal_skinfold: parsed.data.abdominal_skinfold?.toString(),
+        medial_thigh_skinfold: parsed.data.medial_thigh_skinfold?.toString(),
+        calf_skinfold: parsed.data.calf_skinfold?.toString(),
+        // Computed 5-mass results
+        skin_mass_kg: fiveMasses.skin.kg.toFixed(3),
+        skin_mass_pct: fiveMasses.skin.pct.toFixed(2),
+        adipose_mass_kg: fiveMasses.adipose.kg.toFixed(3),
+        adipose_mass_pct: fiveMasses.adipose.pct.toFixed(2),
+        muscle_mass_isak_kg: fiveMasses.muscle.kg.toFixed(3),
+        muscle_mass_isak_pct: fiveMasses.muscle.pct.toFixed(2),
+        residual_mass_kg: fiveMasses.residual.kg.toFixed(3),
+        residual_mass_pct: fiveMasses.residual.pct.toFixed(2),
+        bone_mass_isak_kg: fiveMasses.bone.kg.toFixed(3),
+        bone_mass_isak_pct: fiveMasses.bone.pct.toFixed(2),
+        mass_sum_kg: fiveMasses.massSum.toFixed(3),
+        skinfold_sum_6: skinfoldSum6.toFixed(2),
+        im_o_index: fiveMasses.imO.toFixed(3),
+      })
+      .returning()
+
+    await db.insert(auditLogs).values({
+      actor_id: current.profile.id,
+      nutritionist_id: nutritionistId,
+      action: 'CREATE',
+      entity_type: 'measurement',
+      entity_id: newMeasurement.id,
+    })
+
+    revalidatePath(`/nutritionist/patients/${patientId}`)
+    revalidatePath(`/nutritionist/patients/${patientId}/anthropometry`)
+    return { success: true, data: newMeasurement.id }
+  } catch (err) {
+    console.error('createISAKMeasurementAction error:', err)
+    return { success: false, error: 'Error guardando medición ISAK' }
+  }
+}
+
+export async function getMeasurementsByPatientIdWithISAK(patientId: string) {
+  return db
+    .select()
+    .from(measurements)
+    .where(eq(measurements.patient_id, patientId))
+    .orderBy(asc(measurements.measured_at))
+}
+
+// ─── Chart Data ───────────────────────────────────────────────────────────────
 
 export async function getMeasurementsChartData(patientId: string): Promise<
   Array<{
