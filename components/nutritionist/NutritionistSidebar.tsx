@@ -6,15 +6,14 @@ import {
   LayoutDashboard,
   Users,
   FileText,
-  ChefHat,
+  Scale,
   Calendar,
-  Users2,
-  BarChart3,
   Settings,
   LogOut,
-  MessageSquare,
   ChevronRight,
   Bell,
+  Utensils,
+  ChefHat,
 } from 'lucide-react'
 import { cn, getInitials } from '@/lib/utils'
 import { logoutAction } from '@/lib/actions/auth'
@@ -27,15 +26,17 @@ interface NutritionistSidebarProps {
   unreadCount?: number
 }
 
+// DECISIÓN: Sidebar reducido para uso personal de Annette.
+// Removidos: Recetas (sin página), Reportes (sin página), Grupos, Mensajes (baja prioridad).
+// Agregados: Antropometría, Intercambios.
 const navItems = [
   { href: '/nutritionist/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/nutritionist/patients', label: 'Pacientes', icon: Users },
+  { href: '/nutritionist/anthropometry', label: 'Antropometría', icon: Scale },
   { href: '/nutritionist/plans', label: 'Planes', icon: FileText },
+  { href: '/nutritionist/exchanges', label: 'Intercambios', icon: Utensils },
   { href: '/nutritionist/recipes', label: 'Recetas', icon: ChefHat },
   { href: '/nutritionist/appointments', label: 'Turnos', icon: Calendar },
-  { href: '/nutritionist/messages', label: 'Mensajes', icon: MessageSquare },
-  { href: '/nutritionist/groups', label: 'Grupos', icon: Users2 },
-  { href: '/nutritionist/reports', label: 'Reportes', icon: BarChart3 },
   { href: '/nutritionist/settings/branding', label: 'Configuración', icon: Settings },
 ]
 
@@ -93,8 +94,6 @@ export function NutritionistSidebar({
           const isActive =
             pathname === item.href || pathname.startsWith(item.href + '/')
 
-          const isMessages = item.href === '/nutritionist/messages'
-
           return (
             <Link
               key={item.href}
@@ -113,11 +112,6 @@ export function NutritionistSidebar({
             >
               <Icon className="h-4 w-4 flex-shrink-0" />
               <span className="flex-1">{item.label}</span>
-              {isMessages && unreadCount > 0 && !isActive && (
-                <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-xs text-white">
-                  {unreadCount}
-                </span>
-              )}
               {isActive && <ChevronRight className="h-3 w-3" />}
             </Link>
           )
