@@ -79,7 +79,7 @@ export default function NewPlanPage() {
               placeholder="Plan hipocalórico semana 1"
             />
             {errors.title && (
-              <p className="mt-1 text-xs text-red-500">{errors.title.message}</p>
+              <p className="mt-1 text-sm text-red-500">{errors.title.message}</p>
             )}
           </div>
 
@@ -118,7 +118,7 @@ export default function NewPlanPage() {
               <Label htmlFor="is_template" className="cursor-pointer">
                 Guardar como plantilla
               </Label>
-              <p className="text-xs text-gray-500">
+              <p className="text-sm text-gray-500">
                 Las plantillas se pueden reutilizar para múltiples pacientes
               </p>
             </div>
@@ -134,7 +134,7 @@ export default function NewPlanPage() {
                 placeholder="Ej: Plan vegano básico"
               />
               {errors.template_name && (
-                <p className="mt-1 text-xs text-red-500">{errors.template_name.message}</p>
+                <p className="mt-1 text-sm text-red-500">{errors.template_name.message}</p>
               )}
             </div>
           )}

@@ -88,7 +88,7 @@ export function GroupForm({ onSuccess }: GroupFormProps) {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-green-600 hover:bg-green-700 text-white"
+        className="w-full bg-[#F97316] hover:bg-[#EA580C] text-white"
       >
         {isSubmitting ? 'Creando...' : 'Crear grupo'}
       </Button>

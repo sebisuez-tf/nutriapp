@@ -22,8 +22,8 @@ function CustomTooltip({ active, payload, label }: TooltipContentProps<any, any>
 
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-sm">
-      <p className="mb-1 text-xs text-gray-500">{formatDate(label as string)}</p>
-      <p className="text-sm font-semibold text-blue-600">
+      <p className="mb-1 text-sm text-gray-500">{formatDate(label as string)}</p>
+      <p className="text-base font-semibold text-blue-600">
         {(payload[0]?.value as number)?.toFixed(1)} kg
       </p>
     </div>
@@ -35,7 +35,7 @@ export function MuscleChart({ data }: MuscleChartProps) {
 
   if (!filtered.length) {
     return (
-      <div className="flex h-48 items-center justify-center text-sm text-gray-400">
+      <div className="flex h-48 items-center justify-center text-base text-gray-400">
         Sin datos de masa muscular
       </div>
     )

@@ -34,7 +34,7 @@ export default async function GroupsPage() {
         description="Gestioná equipos, clubes e instituciones"
         action={
           <Dialog>
-            <DialogTrigger render={<Button className="bg-green-600 hover:bg-green-700 text-white" />}>
+            <DialogTrigger render={<Button />}>
               <Plus className="mr-2 h-4 w-4" />
               Nuevo grupo
             </DialogTrigger>
@@ -60,12 +60,12 @@ export default async function GroupsPage() {
             <Link
               key={group.id}
               href={`/nutritionist/groups/${group.id}`}
-              className="flex flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow"
+              className="flex flex-col rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow"
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-gray-900 truncate">{group.name}</p>
-                  <p className="mt-0.5 text-xs text-gray-500">
+                  <p className="mt-0.5 text-sm text-gray-500">
                     {TYPE_LABELS[group.type] ?? group.type}
                   </p>
                 </div>
@@ -73,10 +73,10 @@ export default async function GroupsPage() {
               </div>
 
               {group.description && (
-                <p className="mt-2 text-sm text-gray-500 line-clamp-2">{group.description}</p>
+                <p className="mt-2 text-base text-gray-500 line-clamp-2">{group.description}</p>
               )}
 
-              <div className="mt-auto pt-3 flex items-center gap-2 text-xs text-gray-400 border-t border-gray-100">
+              <div className="mt-auto pt-3 flex items-center gap-2 text-sm text-gray-400 border-t border-gray-100">
                 <Users className="h-3.5 w-3.5" />
                 <span>{group.member_count} miembro{group.member_count !== 1 ? 's' : ''}</span>
               </div>

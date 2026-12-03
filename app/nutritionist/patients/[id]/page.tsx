@@ -19,7 +19,7 @@ import { EmptyState } from '@/components/shared/EmptyState'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import { ArrowLeft, UserCheck, UserX, RotateCcw } from 'lucide-react'
+import { ArrowLeft, UserCheck, UserX, RotateCcw, Download } from 'lucide-react'
 import { formatDate, formatDateTime, isAccessExpired, isAccessExpiringSoon } from '@/lib/utils'
 import {
   togglePatientAccessAction,
@@ -73,7 +73,7 @@ export default async function PatientDetailPage({
           title={`${patient.first_name} ${patient.last_name}`}
           description={patient.email ?? patient.phone ?? ''}
           action={
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
               {patient.is_active ? (
                 <Badge className="bg-green-100 text-green-700">Activo</Badge>
               ) : (
@@ -85,6 +85,12 @@ export default async function PatientDetailPage({
               {!accessExpired && accessExpiringSoon && (
                 <Badge className="bg-yellow-100 text-yellow-700">Vence pronto</Badge>
               )}
+              <a href={`/api/export/patient/${patient.id}/report`}>
+                <Button variant="outline" size="sm">
+                  <Download className="mr-1 h-3.5 w-3.5" />
+                  Descargar ficha
+                </Button>
+              </a>
             </div>
           }
         />
@@ -105,9 +111,9 @@ export default async function PatientDetailPage({
         <TabsContent value="summary" className="space-y-4 pt-4">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {/* Access Control */}
-            <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
               <h3 className="mb-4 font-semibold text-gray-900">Control de Acceso</h3>
-              <div className="space-y-3 text-sm">
+              <div className="space-y-3 text-base">
                 <div className="flex justify-between">
                   <span className="text-gray-500">Estado</span>
                   <span className={`font-medium ${patient.is_active ? 'text-green-600' : 'text-red-600'}`}>
@@ -165,9 +171,9 @@ export default async function PatientDetailPage({
             </div>
 
             {/* Basic Info */}
-            <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
               <h3 className="mb-4 font-semibold text-gray-900">Datos Básicos</h3>
-              <div className="space-y-2 text-sm">
+              <div className="space-y-2 text-base">
                 {patient.date_of_birth && (
                   <div className="flex justify-between">
                     <span className="text-gray-500">Nacimiento</span>
@@ -203,9 +209,9 @@ export default async function PatientDetailPage({
 
             {/* Last measurement */}
             {measurements.length > 0 && (
-              <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+              <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
                 <h3 className="mb-4 font-semibold text-gray-900">Última Medición</h3>
-                <div className="space-y-2 text-sm">
+                <div className="space-y-2 text-base">
                   <div className="flex justify-between">
                     <span className="text-gray-500">Fecha</span>
                     <span>{formatDate(measurements[measurements.length - 1].measured_at)}</span>
@@ -248,35 +254,45 @@ export default async function PatientDetailPage({
         {/* Measurements Tab */}
         <TabsContent value="measurements" className="space-y-4 pt-4">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
               <h3 className="mb-4 font-semibold text-gray-900">Nueva Medición</h3>
               <MeasurementForm patientId={id} />
             </div>
 
-            <div className="space-y-4">
-              <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-                <h3 className="mb-4 font-semibold text-gray-900">Evolución del Peso</h3>
-                <WeightChart data={measurementChartData} />
+            {measurements.length > 0 && (
+              <div className="space-y-4">
+                <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+                  <h3 className="mb-4 font-semibold text-gray-900">Evolución del Peso</h3>
+                  <WeightChart data={measurementChartData} />
+                </div>
+                <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+                  <h3 className="mb-4 font-semibold text-gray-900">Grasa Corporal</h3>
+                  <BodyFatChart data={measurementChartData} />
+                </div>
               </div>
-              <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-                <h3 className="mb-4 font-semibold text-gray-900">Grasa Corporal</h3>
-                <BodyFatChart data={measurementChartData} />
-              </div>
-            </div>
+            )}
           </div>
 
-          {measurements.length > 0 && (
-            <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+          {measurements.length === 0 ? (
+            <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+              <EmptyState
+                icon={<Activity className="h-5 w-5" />}
+                title="Sin mediciones registradas"
+                description="Registrá la primera medición para ver el historial de evolución"
+              />
+            </div>
+          ) : (
+            <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
               <h3 className="mb-4 font-semibold text-gray-900">Historial</h3>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full text-base">
                   <thead>
                     <tr className="border-b border-gray-100">
-                      <th className="pb-2 text-left text-xs font-medium text-gray-500">Fecha</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">Peso (kg)</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">IMC</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">Grasa (%)</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">Músculo (kg)</th>
+                      <th className="pb-2 text-left text-sm font-medium text-gray-500">Fecha</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">Peso (kg)</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">IMC</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">Grasa (%)</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">Músculo (kg)</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -302,7 +318,7 @@ export default async function PatientDetailPage({
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-gray-900">Antropometría ISAK</h3>
               <Link href={`/nutritionist/patients/${id}/anthropometry`}>
-                <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+                <Button size="sm" className="">
                   <Activity className="mr-1 h-3.5 w-3.5" />
                   Ver evaluación completa
                 </Button>
@@ -320,17 +336,17 @@ export default async function PatientDetailPage({
                 }}
               />
             ) : (
-              <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm overflow-x-auto">
-                <h4 className="mb-3 text-sm font-medium text-gray-700">Últimas 3 evaluaciones ISAK</h4>
-                <table className="w-full text-sm">
+              <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] overflow-x-auto">
+                <h4 className="mb-3 text-base font-medium text-gray-700">Últimas 3 evaluaciones ISAK</h4>
+                <table className="w-full text-base">
                   <thead>
                     <tr className="border-b border-gray-100">
-                      <th className="pb-2 text-left text-xs font-medium text-gray-500">Fecha</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">Peso (kg)</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">Σ6P (mm)</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">M. adiposa (%)</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">M. muscular (%)</th>
-                      <th className="pb-2 text-right text-xs font-medium text-gray-500">IM:O</th>
+                      <th className="pb-2 text-left text-sm font-medium text-gray-500">Fecha</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">Peso (kg)</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">Σ6P (mm)</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">M. adiposa (%)</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">M. muscular (%)</th>
+                      <th className="pb-2 text-right text-sm font-medium text-gray-500">IM:O</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -361,12 +377,12 @@ export default async function PatientDetailPage({
             <h3 className="font-semibold text-gray-900">Planes del Paciente</h3>
             <div className="flex gap-2">
               <Link href={`/nutritionist/patients/${id}/plans/new-quantitative`}>
-                <Button size="sm" variant="outline" className="border-green-200 text-green-700">
+                <Button size="sm" variant="outline" className="border-[#F97316]/30 text-[#F97316] hover:bg-[#FFF7ED]">
                   Plan Cuantitativo
                 </Button>
               </Link>
               <Link href="/nutritionist/plans">
-                <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+                <Button size="sm" className="">
                   Gestionar planes
                 </Button>
               </Link>
@@ -383,7 +399,7 @@ export default async function PatientDetailPage({
               {mealPlans.map((plan) => (
                 <div
                   key={plan.id}
-                  className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
+                  className="flex items-center justify-between rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]"
                 >
                   <div>
                     <p className="font-medium text-gray-900">{plan.title}</p>
@@ -391,7 +407,7 @@ export default async function PatientDetailPage({
                       <Badge
                         className={
                           plan.status === 'active'
-                            ? 'bg-green-100 text-green-700'
+                            ? 'bg-[#FED7AA]/60 text-[#EA580C]'
                             : plan.status === 'draft'
                             ? 'bg-gray-100 text-gray-700'
                             : 'bg-red-100 text-red-700'
@@ -400,7 +416,7 @@ export default async function PatientDetailPage({
                         {plan.status === 'active' ? 'Activo' : plan.status === 'draft' ? 'Borrador' : 'Inactivo'}
                       </Badge>
                       {plan.total_calories && (
-                        <span className="text-xs text-gray-500">{plan.total_calories} kcal</span>
+                        <span className="text-sm text-gray-500">{plan.total_calories} kcal</span>
                       )}
                     </div>
                   </div>
@@ -418,7 +434,7 @@ export default async function PatientDetailPage({
           <div className="flex justify-between mb-4">
             <h3 className="font-semibold text-gray-900">Historial de Turnos</h3>
             <Link href="/nutritionist/appointments">
-              <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+              <Button size="sm" className="">
                 Agendar turno
               </Button>
             </Link>
@@ -433,13 +449,13 @@ export default async function PatientDetailPage({
               {appointments.map((appt) => (
                 <div
                   key={appt.id}
-                  className="flex items-center justify-between rounded-lg border border-gray-100 bg-white p-3 shadow-sm"
+                  className="flex items-center justify-between rounded-xl border border-gray-200/60 bg-white p-3"
                 >
                   <div>
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-base font-medium text-gray-900">
                       {formatDateTime(appt.scheduled_at)}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-sm text-gray-500">
                       {appt.duration_minutes} min ·{' '}
                       {appt.type === 'initial' ? 'Primera consulta' : appt.type === 'followup' ? 'Seguimiento' : appt.type}
                     </p>

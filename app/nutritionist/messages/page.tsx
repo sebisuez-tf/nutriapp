@@ -72,7 +72,7 @@ export default async function MessagesPage() {
           description="Iniciá una conversación abriendo la ficha de un paciente."
         />
       ) : (
-        <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+        <div className="divide-y divide-gray-100 rounded-xl border border-gray-200/80 bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] overflow-hidden">
           {conversationsWithMessages.map(({ patientId, lastMessage, unreadCount }) => {
             const patient = patientMap.get(patientId)
             if (!patient || !lastMessage) return null
@@ -83,7 +83,7 @@ export default async function MessagesPage() {
                 className="flex items-center gap-4 p-4 hover:bg-gray-50 transition-colors"
               >
                 {/* Avatar */}
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700 font-semibold text-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FED7AA]/60 text-[#EA580C] font-semibold text-base">
                   {patient.first_name[0]}{patient.last_name[0]}
                 </div>
 
@@ -93,11 +93,11 @@ export default async function MessagesPage() {
                     <p className="font-medium text-gray-900 truncate">
                       {patient.first_name} {patient.last_name}
                     </p>
-                    <span className="text-xs text-gray-400 shrink-0 ml-2">
+                    <span className="text-sm text-gray-400 shrink-0 ml-2">
                       {formatDate(lastMessage.created_at)}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-500 truncate mt-0.5">
+                  <p className="text-base text-gray-500 truncate mt-0.5">
                     {lastMessage.sender_id === profile.id ? 'Vos: ' : ''}
                     {lastMessage.content}
                   </p>
@@ -105,7 +105,7 @@ export default async function MessagesPage() {
 
                 {/* Unread badge */}
                 {unreadCount > 0 && (
-                  <div className="flex h-5 min-w-5 items-center justify-center rounded-full bg-green-600 px-1.5 text-xs font-bold text-white">
+                  <div className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F97316] px-1.5 text-sm font-bold text-white">
                     {unreadCount}
                   </div>
                 )}

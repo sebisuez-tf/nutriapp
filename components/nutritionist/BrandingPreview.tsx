@@ -21,7 +21,7 @@ export function BrandingPreview({
   bio,
 }: BrandingPreviewProps) {
   return (
-    <div className="rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+    <div className="rounded-xl border border-gray-200/80 overflow-hidden shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
       {/* Header bar */}
       <div
         className="flex items-center gap-3 px-4 py-3"
@@ -42,21 +42,21 @@ export function BrandingPreview({
 
       {/* Content preview */}
       <div className="bg-white p-4 space-y-3">
-        {bio && <p className="text-sm text-gray-600">{bio}</p>}
+        {bio && <p className="text-base text-gray-600">{bio}</p>}
 
         {/* Sample card */}
         <div
-          className="rounded-lg p-3 text-white text-sm"
+          className="rounded-lg p-3 text-white text-base"
           style={{ backgroundColor: secondaryColor }}
         >
           <p className="font-medium">Plan de la semana</p>
-          <p className="text-xs opacity-90 mt-0.5">Actualizado hoy</p>
+          <p className="text-sm opacity-90 mt-0.5">Actualizado hoy</p>
         </div>
 
         {/* Sample button */}
         <button
           type="button"
-          className="w-full rounded-lg py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="w-full rounded-lg py-2 text-base font-medium text-white transition-opacity hover:opacity-90"
           style={{ backgroundColor: primaryColor }}
         >
           Ver mi plan
@@ -68,12 +68,12 @@ export function BrandingPreview({
             className="h-2 w-2 rounded-full"
             style={{ backgroundColor: accentColor }}
           />
-          <span className="text-xs text-gray-500">Próximo turno: Mañana 10:00</span>
+          <span className="text-sm text-gray-500">Próximo turno: Mañana 10:00</span>
         </div>
       </div>
 
       <div className="border-t border-gray-100 bg-gray-50 px-4 py-2">
-        <p className="text-xs text-gray-400">Vista previa de cómo verán tus pacientes tu app</p>
+        <p className="text-sm text-gray-400">Vista previa de cómo verán tus pacientes tu app</p>
       </div>
     </div>
   )

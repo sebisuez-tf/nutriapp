@@ -46,7 +46,7 @@ export default function ForgotPasswordPage() {
           <CheckCircle2 className="h-6 w-6 text-green-600" />
         </div>
         <h1 className="text-xl font-bold text-gray-900">Revisá tu email</h1>
-        <p className="text-sm text-gray-500">
+        <p className="text-base text-gray-500">
           Si el email está registrado, recibirás un enlace para restablecer tu contraseña en los
           próximos minutos.
         </p>
@@ -63,14 +63,14 @@ export default function ForgotPasswordPage() {
     <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
       <Link
         href="/login"
-        className="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700"
+        className="mb-4 inline-flex items-center gap-1 text-base text-gray-500 hover:text-gray-700"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Volver
       </Link>
 
       <h1 className="mb-1 text-2xl font-bold text-gray-900">Recuperar contraseña</h1>
-      <p className="mb-6 text-sm text-gray-500">
+      <p className="mb-6 text-base text-gray-500">
         Ingresá tu email y te enviaremos un enlace para restablecer tu contraseña.
       </p>
 
@@ -86,7 +86,7 @@ export default function ForgotPasswordPage() {
             placeholder="nombre@email.com"
           />
           {errors.email && (
-            <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
+            <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
           )}
         </div>
 

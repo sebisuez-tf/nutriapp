@@ -19,13 +19,13 @@ export function LandingNav() {
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-6">
-          <a href="#features" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
+          <a href="#features" className="text-base text-gray-600 hover:text-gray-900 transition-colors">
             Funcionalidades
           </a>
-          <a href="#pricing" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
+          <a href="#pricing" className="text-base text-gray-600 hover:text-gray-900 transition-colors">
             Planes
           </a>
-          <a href="#testimonials" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
+          <a href="#testimonials" className="text-base text-gray-600 hover:text-gray-900 transition-colors">
             Testimonios
           </a>
         </div>
@@ -38,7 +38,7 @@ export function LandingNav() {
             </Button>
           </Link>
           <Link href="#pricing">
-            <Button className="bg-green-600 hover:bg-green-700 text-white" size="sm">
+            <Button className="bg-[#F97316] hover:bg-[#EA580C] text-white" size="sm">
               Empezar gratis
             </Button>
           </Link>
@@ -58,13 +58,13 @@ export function LandingNav() {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="border-t border-gray-100 bg-white px-4 py-4 space-y-3 md:hidden">
-          <a href="#features" className="block text-sm text-gray-600 hover:text-gray-900" onClick={() => setMenuOpen(false)}>
+          <a href="#features" className="block text-base text-gray-600 hover:text-gray-900" onClick={() => setMenuOpen(false)}>
             Funcionalidades
           </a>
-          <a href="#pricing" className="block text-sm text-gray-600 hover:text-gray-900" onClick={() => setMenuOpen(false)}>
+          <a href="#pricing" className="block text-base text-gray-600 hover:text-gray-900" onClick={() => setMenuOpen(false)}>
             Planes
           </a>
-          <a href="#testimonials" className="block text-sm text-gray-600 hover:text-gray-900" onClick={() => setMenuOpen(false)}>
+          <a href="#testimonials" className="block text-base text-gray-600 hover:text-gray-900" onClick={() => setMenuOpen(false)}>
             Testimonios
           </a>
           <div className="flex flex-col gap-2 pt-2 border-t border-gray-100">
@@ -74,7 +74,7 @@ export function LandingNav() {
               </Button>
             </Link>
             <Link href="#pricing" onClick={() => setMenuOpen(false)}>
-              <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+              <Button className="w-full bg-[#F97316] hover:bg-[#EA580C] text-white">
                 Empezar gratis
               </Button>
             </Link>

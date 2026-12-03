@@ -40,12 +40,12 @@ export function UpgradeModal({
         </DialogHeader>
 
         <div className="space-y-3 py-2">
-          <p className="text-sm text-gray-600">
+          <p className="text-base text-gray-600">
             <strong>{featureName}</strong> está disponible en el plan{' '}
             <strong>{PLAN_LABELS[requiredPlan] ?? requiredPlan}</strong> o superior.
           </p>
 
-          <p className="text-xs text-gray-400">
+          <p className="text-sm text-gray-400">
             Mejorá tu plan para acceder a esta funcionalidad y muchas más.
           </p>
         </div>

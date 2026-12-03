@@ -66,10 +66,10 @@ function ProgressBar({ step, total }: { step: number; total: number }) {
   return (
     <div className="mb-6">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-medium text-gray-700">
+        <span className="text-base font-medium text-gray-700">
           Paso {step} de {total}
         </span>
-        <span className="text-xs text-gray-500">
+        <span className="text-sm text-gray-500">
           {step === 1 ? 'Datos básicos' : step === 2 ? 'Diámetros' : step === 3 ? 'Perímetros' : 'Pliegues'}
         </span>
       </div>
@@ -78,7 +78,7 @@ function ProgressBar({ step, total }: { step: number; total: number }) {
           <div
             key={i}
             className={`h-2 flex-1 rounded-full transition-colors ${
-              i < step ? 'bg-green-500' : 'bg-gray-200'
+              i < step ? 'bg-[#F97316]' : 'bg-gray-200'
             }`}
           />
         ))}
@@ -114,7 +114,7 @@ function FieldInput({
 }: FieldInputProps) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={name} className="text-sm font-medium text-gray-700">
+      <label htmlFor={name} className="text-base font-medium text-gray-700">
         {label}
         {required && <span className="ml-0.5 text-red-500">*</span>}
       </label>
@@ -126,10 +126,10 @@ function FieldInput({
         placeholder={placeholder}
         value={value ?? ''}
         onChange={(e) => onChange(name, e.target.value)}
-        className="rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+        className="rounded-md border border-gray-300 px-3 py-2 text-base shadow-sm focus:border-[#F97316] focus:outline-none focus:ring-1 focus:ring-[#F97316]"
       />
       {description && (
-        <p className="text-xs text-gray-400">{description}</p>
+        <p className="text-sm text-gray-400">{description}</p>
       )}
     </div>
   )
@@ -146,13 +146,13 @@ function LiveBMI({ weight, height }: { weight: number | undefined; height: numbe
     bmi < 30 ? 'Sobrepeso' : 'Obesidad'
   const color =
     bmi < 18.5 ? 'text-blue-600' :
-    bmi < 25 ? 'text-green-600' :
+    bmi < 25 ? 'text-[#F97316]' :
     bmi < 30 ? 'text-yellow-600' : 'text-red-600'
   return (
-    <div className="mt-2 flex items-center gap-2 rounded-md border border-gray-100 bg-gray-50 px-3 py-2 text-sm">
+    <div className="mt-2 flex items-center gap-2 rounded-md border border-gray-100 bg-gray-50 px-3 py-2 text-base">
       <span className="text-gray-500">IMC en vivo:</span>
       <span className={`font-bold ${color}`}>{bmi.toFixed(1)}</span>
-      <span className={`text-xs ${color}`}>({category})</span>
+      <span className={`text-sm ${color}`}>({category})</span>
     </div>
   )
 }
@@ -172,9 +172,9 @@ function LiveSkinfoldSum({ values }: { values: FormValues }) {
   }
   const sum = calculateSkinfoldSum6(partial)
   return (
-    <div className="mt-4 flex items-center gap-2 rounded-md border border-green-100 bg-green-50 px-4 py-3 text-sm">
+    <div className="mt-4 flex items-center gap-2 rounded-md border border-[#F97316]/15 bg-[#FFF7ED] px-4 py-3 text-base">
       <span className="text-gray-600">Suma 6 pliegues (Σ6P):</span>
-      <span className="text-lg font-bold text-green-700">{sum.toFixed(1)} mm</span>
+      <span className="text-lg font-bold text-[#EA580C]">{sum.toFixed(1)} mm</span>
     </div>
   )
 }
@@ -255,7 +255,7 @@ export function ISAKMeasurementForm({
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="rounded-xl border border-gray-200/80 bg-white p-6 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
         <ProgressBar step={step} total={4} />
 
         {/* Step 1: Datos Básicos */}
@@ -363,7 +363,7 @@ export function ISAKMeasurementForm({
             {step < 4 ? (
               <Button
                 onClick={handleNext}
-                className="bg-green-600 hover:bg-green-700 text-white"
+                className="bg-[#F97316] hover:bg-[#EA580C] text-white"
               >
                 Siguiente
               </Button>
@@ -371,7 +371,7 @@ export function ISAKMeasurementForm({
               <Button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="bg-green-600 hover:bg-green-700 text-white"
+                className="bg-[#F97316] hover:bg-[#EA580C] text-white"
               >
                 {isSubmitting ? 'Guardando...' : 'Calcular y Guardar'}
               </Button>

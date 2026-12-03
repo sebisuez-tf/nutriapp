@@ -70,13 +70,13 @@ export function MeasurementForm({ patientId, onSuccess }: MeasurementFormProps) 
           className="mt-1"
         />
         {errors.measured_at && (
-          <p className="mt-1 text-xs text-red-500">{errors.measured_at.message}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.measured_at.message}</p>
         )}
       </div>
 
       {/* Peso y Talla + BMI live */}
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
-        <h3 className="mb-3 text-sm font-semibold text-gray-700">Peso y Talla</h3>
+      <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+        <h3 className="mb-3 text-base font-semibold text-gray-700">Peso y Talla</h3>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <Label htmlFor="weight_kg">Peso (kg)</Label>
@@ -89,7 +89,7 @@ export function MeasurementForm({ patientId, onSuccess }: MeasurementFormProps) 
               placeholder="70.5"
             />
             {errors.weight_kg && (
-              <p className="mt-1 text-xs text-red-500">{errors.weight_kg.message}</p>
+              <p className="mt-1 text-sm text-red-500">{errors.weight_kg.message}</p>
             )}
           </div>
           <div>
@@ -103,7 +103,7 @@ export function MeasurementForm({ patientId, onSuccess }: MeasurementFormProps) 
               placeholder="165"
             />
             {errors.height_cm && (
-              <p className="mt-1 text-xs text-red-500">{errors.height_cm.message}</p>
+              <p className="mt-1 text-sm text-red-500">{errors.height_cm.message}</p>
             )}
           </div>
         </div>
@@ -111,10 +111,10 @@ export function MeasurementForm({ patientId, onSuccess }: MeasurementFormProps) 
         {/* Live BMI */}
         {bmi && bmiCategory && (
           <div className="mt-3 flex items-center justify-between rounded-lg bg-gray-50 p-3">
-            <span className="text-sm text-gray-600">IMC calculado:</span>
+            <span className="text-base text-gray-600">IMC calculado:</span>
             <div className="text-right">
               <span className="text-xl font-bold text-gray-900">{bmi}</span>
-              <span className={cn('ml-2 text-sm font-medium', bmiCategory.color)}>
+              <span className={cn('ml-2 text-base font-medium', bmiCategory.color)}>
                 {bmiCategory.label}
               </span>
             </div>
@@ -123,8 +123,8 @@ export function MeasurementForm({ patientId, onSuccess }: MeasurementFormProps) 
       </div>
 
       {/* Composición corporal */}
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
-        <h3 className="mb-3 text-sm font-semibold text-gray-700">Composición Corporal</h3>
+      <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+        <h3 className="mb-3 text-base font-semibold text-gray-700">Composición Corporal</h3>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <Label>Grasa corporal (%)</Label>
@@ -197,8 +197,8 @@ export function MeasurementForm({ patientId, onSuccess }: MeasurementFormProps) 
       </div>
 
       {/* Circumferences */}
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
-        <h3 className="mb-3 text-sm font-semibold text-gray-700">Perímetros (cm)</h3>
+      <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+        <h3 className="mb-3 text-base font-semibold text-gray-700">Perímetros (cm)</h3>
         <div className="grid grid-cols-2 gap-4">
           {[
             { name: 'waist_circumference' as const, label: 'Cintura' },
@@ -247,7 +247,7 @@ export function MeasurementForm({ patientId, onSuccess }: MeasurementFormProps) 
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-green-600 hover:bg-green-700 text-white"
+        className="w-full bg-[#F97316] hover:bg-[#EA580C] text-white"
       >
         {isSubmitting ? 'Guardando...' : 'Registrar Medición'}
       </Button>

@@ -41,7 +41,7 @@ const TYPE_LABELS: Record<string, string> = {
 
 const STATUS_COLORS: Record<string, string> = {
   scheduled: 'bg-blue-100 text-blue-700 border-blue-200',
-  confirmed: 'bg-green-100 text-green-700 border-green-200',
+  confirmed: 'bg-[#FED7AA]/60 text-[#EA580C] border-[#F97316]/20',
   completed: 'bg-gray-100 text-gray-600 border-gray-200',
   cancelled: 'bg-red-100 text-red-600 border-red-200',
   no_show: 'bg-yellow-100 text-yellow-700 border-yellow-200',
@@ -71,7 +71,7 @@ export function AppointmentCalendar({ appointments }: AppointmentCalendarProps) 
   return (
     <div className="grid gap-4 md:grid-cols-[1fr_300px]">
       {/* Calendar grid */}
-      <div className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-xl border border-gray-200/80 bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] overflow-hidden">
         {/* Month nav */}
         <div className="flex items-center justify-between p-4 border-b border-gray-100">
           <Button
@@ -98,7 +98,7 @@ export function AppointmentCalendar({ appointments }: AppointmentCalendarProps) 
           {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((d) => (
             <div
               key={d}
-              className="py-2 text-center text-xs font-medium text-gray-500"
+              className="py-2 text-center text-sm font-medium text-gray-500"
             >
               {d}
             </div>
@@ -124,15 +124,15 @@ export function AppointmentCalendar({ appointments }: AppointmentCalendarProps) 
                 type="button"
                 onClick={() => setSelectedDay(day)}
                 className={`h-16 border-r border-b border-gray-50 p-1 text-left transition-colors hover:bg-gray-50 ${
-                  isSelected ? 'bg-green-50' : ''
+                  isSelected ? 'bg-[#FFF7ED]' : ''
                 } ${!inMonth ? 'opacity-40' : ''}`}
               >
                 <span
-                  className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium ${
+                  className={`flex h-6 w-6 items-center justify-center rounded-full text-sm font-medium ${
                     today
-                      ? 'bg-green-600 text-white'
+                      ? 'bg-[#F97316] text-white'
                       : isSelected
-                      ? 'bg-green-100 text-green-700'
+                      ? 'bg-[#FED7AA]/60 text-[#EA580C]'
                       : 'text-gray-700'
                   }`}
                 >
@@ -143,13 +143,13 @@ export function AppointmentCalendar({ appointments }: AppointmentCalendarProps) 
                     {dayAppts.slice(0, 2).map((a) => (
                       <div
                         key={a.id}
-                        className="truncate rounded bg-green-100 px-1 text-xs text-green-700"
+                        className="truncate rounded bg-[#FED7AA]/60 px-1 text-sm text-[#EA580C]"
                       >
                         {format(new Date(a.scheduled_at), 'HH:mm')}
                       </div>
                     ))}
                     {dayAppts.length > 2 && (
-                      <div className="text-xs text-gray-400">+{dayAppts.length - 2}</div>
+                      <div className="text-sm text-gray-400">+{dayAppts.length - 2}</div>
                     )}
                   </div>
                 )}
@@ -161,14 +161,14 @@ export function AppointmentCalendar({ appointments }: AppointmentCalendarProps) 
 
       {/* Day detail */}
       <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-gray-700">
+        <h3 className="text-base font-semibold text-gray-700">
           {selectedDay
             ? format(selectedDay, "d 'de' MMMM", { locale: es })
             : 'Seleccioná un día'}
         </h3>
 
         {selectedDayAppointments.length === 0 ? (
-          <p className="text-sm text-gray-400">Sin turnos este día.</p>
+          <p className="text-base text-gray-400">Sin turnos este día.</p>
         ) : (
           selectedDayAppointments.map((appt) => (
             <div
@@ -177,9 +177,9 @@ export function AppointmentCalendar({ appointments }: AppointmentCalendarProps) 
             >
               <div className="flex items-center gap-2">
                 <User className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-sm font-medium">{appt.patient_name}</span>
+                <span className="text-base font-medium">{appt.patient_name}</span>
               </div>
-              <div className="mt-1 flex items-center gap-3 text-xs">
+              <div className="mt-1 flex items-center gap-3 text-sm">
                 <span className="flex items-center gap-1">
                   <Clock className="h-3 w-3" />
                   {format(new Date(appt.scheduled_at), 'HH:mm')}
@@ -188,7 +188,7 @@ export function AppointmentCalendar({ appointments }: AppointmentCalendarProps) 
                 <span>{TYPE_LABELS[appt.type] ?? appt.type}</span>
               </div>
               {appt.notes && (
-                <p className="mt-1.5 text-xs opacity-80 truncate">{appt.notes}</p>
+                <p className="mt-1.5 text-sm opacity-80 truncate">{appt.notes}</p>
               )}
             </div>
           ))

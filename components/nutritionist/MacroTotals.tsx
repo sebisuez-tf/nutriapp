@@ -42,7 +42,7 @@ function MacroBar({
 
   return (
     <div className="space-y-1">
-      <div className="flex justify-between text-xs">
+      <div className="flex justify-between text-sm">
         <span className="font-medium text-gray-700">{label}</span>
         <span className={overTarget ? 'text-red-600 font-semibold' : 'text-gray-600'}>
           {value.toFixed(0)}
@@ -74,15 +74,15 @@ export function MacroTotals({ items, target }: MacroTotalsProps) {
   const targetFat = target?.fat_g ? parseFloat(target.fat_g) : null
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm space-y-3">
-      <h3 className="text-sm font-semibold text-gray-700">Macros del plan</h3>
+    <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] space-y-3">
+      <h3 className="text-base font-semibold text-gray-700">Macros del plan</h3>
 
       {/* Calories headline */}
       <div className="flex items-baseline gap-2">
         <span className="text-3xl font-bold text-gray-900">{totalCalories.toFixed(0)}</span>
-        <span className="text-sm text-gray-500">kcal</span>
+        <span className="text-base text-gray-500">kcal</span>
         {targetCalories && (
-          <span className="ml-auto text-xs text-gray-400">
+          <span className="ml-auto text-sm text-gray-400">
             objetivo: {targetCalories} kcal
           </span>
         )}
@@ -92,7 +92,7 @@ export function MacroTotals({ items, target }: MacroTotalsProps) {
         <div className="h-2 w-full rounded-full bg-gray-200">
           <div
             className={`h-2 rounded-full transition-all ${
-              totalCalories > targetCalories ? 'bg-red-500' : 'bg-green-500'
+              totalCalories > targetCalories ? 'bg-red-500' : 'bg-[#F97316]'
             }`}
             style={{
               width: `${Math.min((totalCalories / targetCalories) * 100, 100)}%`,
@@ -128,7 +128,7 @@ export function MacroTotals({ items, target }: MacroTotalsProps) {
       {/* Macro distribution if we have data */}
       {(totalProtein + totalCarbs + totalFat) > 0 && (
         <div className="pt-2 border-t border-gray-100">
-          <p className="mb-1.5 text-xs font-medium text-gray-500">Distribución</p>
+          <p className="mb-1.5 text-sm font-medium text-gray-500">Distribución</p>
           <div className="flex h-2 w-full overflow-hidden rounded-full">
             {(() => {
               const total = totalProtein * 4 + totalCarbs * 4 + totalFat * 9
@@ -157,7 +157,7 @@ export function MacroTotals({ items, target }: MacroTotalsProps) {
               )
             })()}
           </div>
-          <div className="mt-1 flex justify-between text-xs text-gray-400">
+          <div className="mt-1 flex justify-between text-sm text-gray-400">
             <span>P {((totalProtein * 4) / Math.max(totalCalories, 1) * 100).toFixed(0)}%</span>
             <span>HC {((totalCarbs * 4) / Math.max(totalCalories, 1) * 100).toFixed(0)}%</span>
             <span>G {((totalFat * 9) / Math.max(totalCalories, 1) * 100).toFixed(0)}%</span>

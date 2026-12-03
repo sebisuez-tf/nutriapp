@@ -41,7 +41,7 @@ export default async function AdminNutritionistDetailPage({
         {/* Profile Card */}
         <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="mb-4 font-semibold text-gray-900">Perfil</h2>
-          <div className="space-y-3 text-sm">
+          <div className="space-y-3 text-base">
             <div className="flex justify-between">
               <span className="text-gray-500">Nombre</span>
               <span className="font-medium">{nutritionist.full_name}</span>
@@ -76,7 +76,7 @@ export default async function AdminNutritionistDetailPage({
         {/* Subscription Card */}
         <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="mb-4 font-semibold text-gray-900">Suscripción</h2>
-          <div className="space-y-3 text-sm">
+          <div className="space-y-3 text-base">
             <div className="flex items-center justify-between">
               <span className="text-gray-500">Plan actual</span>
               <Badge variant="secondary">
@@ -99,12 +99,12 @@ export default async function AdminNutritionistDetailPage({
 
           {/* Change Plan */}
           <div className="mt-4 border-t border-gray-100 pt-4">
-            <p className="mb-2 text-xs text-gray-500">Cambiar plan:</p>
+            <p className="mb-2 text-sm text-gray-500">Cambiar plan:</p>
             <form className="flex gap-2">
               <input type="hidden" name="id" value={id} />
               <select
                 name="plan_type"
-                className="flex-1 rounded border border-gray-300 px-2 py-1.5 text-xs"
+                className="flex-1 rounded border border-gray-300 px-2 py-1.5 text-sm"
                 defaultValue={nutritionist.plan_type}
               >
                 {Object.entries(PLANS).map(([key, plan]) => (
@@ -119,7 +119,7 @@ export default async function AdminNutritionistDetailPage({
                   'use server'
                   await updateNutritionistPlanAction(id, fd.get('plan_type') as PlanType)
                 }}
-                className="text-xs"
+                className="text-sm"
               >
                 Aplicar
               </Button>
@@ -131,9 +131,9 @@ export default async function AdminNutritionistDetailPage({
         <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="mb-4 font-semibold text-gray-900">Estado & Acciones</h2>
           <div className="flex items-center justify-between mb-4">
-            <span className="text-sm text-gray-600">Estado actual</span>
+            <span className="text-base text-gray-600">Estado actual</span>
             <span
-              className={`rounded-full px-3 py-1 text-sm font-medium ${
+              className={`rounded-full px-3 py-1 text-base font-medium ${
                 nutritionist.is_active
                   ? 'bg-green-100 text-green-700'
                   : 'bg-red-100 text-red-700'

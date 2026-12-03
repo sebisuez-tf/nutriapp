@@ -21,9 +21,9 @@ function CustomTooltip({ active, payload, label }: TooltipContentProps<any, any>
   if (!active || !payload || !payload.length) return null
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-sm">
-      <p className="mb-1 text-xs text-gray-500">{formatDate(label as string)}</p>
-      <p className="text-sm font-semibold text-orange-600">
+    <div className="rounded-xl border border-gray-200/80 bg-white p-3 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+      <p className="mb-1 text-sm text-gray-500">{formatDate(label as string)}</p>
+      <p className="text-base font-semibold text-orange-600">
         {(payload[0]?.value as number)?.toFixed(1)}%
       </p>
     </div>
@@ -35,7 +35,7 @@ export function BodyFatChart({ data }: BodyFatChartProps) {
 
   if (!filtered.length) {
     return (
-      <div className="flex h-48 items-center justify-center text-sm text-gray-400">
+      <div className="flex h-48 items-center justify-center text-base text-gray-400">
         Sin datos de grasa corporal
       </div>
     )

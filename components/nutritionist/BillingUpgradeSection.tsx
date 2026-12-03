@@ -12,13 +12,13 @@ type UpgradePlan = (typeof UPGRADE_PLANS)[number]
 const PLAN_HIGHLIGHT: Record<UpgradePlan, string> = {
   professional: 'border-blue-200 bg-blue-50/50',
   premium: 'border-purple-200 bg-purple-50/50',
-  club: 'border-green-200 bg-green-50/50',
+  club: 'border-[#F97316]/20 bg-[#FFF7ED]/50',
 }
 
 const PLAN_BUTTON: Record<UpgradePlan, string> = {
   professional: 'bg-blue-600 hover:bg-blue-700 text-white',
   premium: 'bg-purple-600 hover:bg-purple-700 text-white',
-  club: 'bg-green-600 hover:bg-green-700 text-white',
+  club: 'bg-[#F97316] hover:bg-[#EA580C] text-white',
 }
 
 interface Props {
@@ -56,11 +56,11 @@ export function BillingUpgradeSection({ currentPlan, hasStripeSubscription }: Pr
   return (
     <div className="space-y-4">
       {hasStripeSubscription && (
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-gray-200/80 bg-white p-6 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-semibold text-gray-900">Gestionar suscripción</h3>
-              <p className="text-sm text-gray-500 mt-0.5">
+              <p className="text-base text-gray-500 mt-0.5">
                 Actualizá método de pago, descargá facturas o cancelá tu plan
               </p>
             </div>
@@ -96,28 +96,28 @@ export function BillingUpgradeSection({ currentPlan, hasStripeSubscription }: Pr
                 >
                   <div>
                     <p className="font-semibold text-gray-900 text-lg">{plan.name}</p>
-                    <p className="text-gray-500 text-sm mt-0.5">{plan.description}</p>
+                    <p className="text-gray-500 text-base mt-0.5">{plan.description}</p>
                     <p className="mt-2 text-2xl font-bold text-gray-900">
                       ${plan.price}
-                      <span className="text-sm font-normal text-gray-500">/mes</span>
+                      <span className="text-base font-normal text-gray-500">/mes</span>
                     </p>
                   </div>
 
                   <ul className="space-y-1.5">
                     {plan.modules.slice(0, 6).map((mod) => (
-                      <li key={mod} className="flex items-center gap-2 text-sm text-gray-600">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-green-600 shrink-0" />
+                      <li key={mod} className="flex items-center gap-2 text-base text-gray-600">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#F97316] shrink-0" />
                         <span className="capitalize">{mod.replace(/_/g, ' ')}</span>
                       </li>
                     ))}
                     {plan.modules.length > 6 && (
-                      <li className="text-xs text-gray-400 pl-5.5">
+                      <li className="text-sm text-gray-400 pl-5.5">
                         +{plan.modules.length - 6} módulos más
                       </li>
                     )}
                   </ul>
 
-                  <p className="text-xs text-gray-500">
+                  <p className="text-sm text-gray-500">
                     Hasta <strong>{plan.maxPatients.toLocaleString()}</strong> pacientes
                   </p>
 
@@ -139,7 +139,7 @@ export function BillingUpgradeSection({ currentPlan, hasStripeSubscription }: Pr
       )}
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-base text-red-700">
           {error}
         </div>
       )}

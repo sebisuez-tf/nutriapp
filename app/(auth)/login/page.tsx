@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { loginSchema, type LoginInput } from '@/lib/validations/auth'
@@ -29,86 +28,84 @@ export default function LoginPage() {
     const fd = new FormData()
     fd.set('email', data.email)
     fd.set('password', data.password)
-
     const result = await loginAction(fd)
     setIsSubmitting(false)
-
-    if (!result.success) {
-      toast.error(result.error)
-    }
-    // On success, loginAction does a redirect
+    if (!result.success) toast.error(result.error)
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-      <h1 className="mb-1 text-2xl font-bold text-gray-900">Iniciar sesión</h1>
-      <p className="mb-6 text-sm text-gray-500">
-        Ingresá con tu cuenta de NutriApp
+    <div className="rounded-2xl border border-gray-200/80 bg-white px-8 py-8 shadow-[0_2px_20px_0_rgba(0,0,0,0.06)]">
+      <h1 className="text-xl font-semibold text-gray-900">Bienvenida</h1>
+      <p className="mt-1 mb-7 text-base text-gray-400">
+        Iniciá sesión para continuar
       </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div>
-          <Label htmlFor="email">Email</Label>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <div className="space-y-1.5">
+          <Label htmlFor="email" className="text-base font-medium text-gray-700">
+            Email
+          </Label>
           <Input
             id="email"
             type="email"
             autoComplete="email"
             {...register('email')}
-            className="mt-1"
             placeholder="nombre@email.com"
+            className="h-10 border-gray-200 bg-white text-base placeholder:text-gray-300 focus-visible:border-[#F97316] focus-visible:ring-[#F97316]/20"
           />
           {errors.email && (
-            <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
+            <p className="text-sm text-red-500">{errors.email.message}</p>
           )}
         </div>
 
-        <div>
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <Label htmlFor="password">Contraseña</Label>
+            <Label htmlFor="password" className="text-base font-medium text-gray-700">
+              Contraseña
+            </Label>
             <Link
               href="/forgot-password"
-              className="text-xs text-green-600 hover:text-green-700"
+              className="text-sm text-[#F97316] hover:text-[#EA580C] transition-colors"
             >
               ¿Olvidaste tu contraseña?
             </Link>
           </div>
-          <div className="relative mt-1">
+          <div className="relative">
             <Input
               id="password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               {...register('password')}
-              className="pr-10"
               placeholder="••••••••"
+              className="h-10 border-gray-200 bg-white pr-10 text-base placeholder:text-gray-300 focus-visible:border-[#F97316] focus-visible:ring-[#F97316]/20"
             />
             <button
               type="button"
               onClick={() => setShowPassword((s) => !s)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-300 hover:text-gray-500 transition-colors"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
           {errors.password && (
-            <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>
+            <p className="text-sm text-red-500">{errors.password.message}</p>
           )}
         </div>
 
-        <Button
+        <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-green-600 hover:bg-green-700 text-white"
+          className="mt-1 h-10 w-full rounded-lg bg-[#F97316] text-base font-semibold text-white transition-colors hover:bg-[#EA580C] disabled:opacity-60"
         >
           {isSubmitting ? 'Ingresando...' : 'Ingresar'}
-        </Button>
+        </button>
       </form>
 
-      <p className="mt-6 text-center text-xs text-gray-400">
-        ¿Sos nutricionista?{' '}
-        <a href="/#pricing" className="text-green-600 hover:underline">
-          Conocé los planes
-        </a>
-      </p>
+      <div className="mt-6 flex items-center gap-3">
+        <div className="h-px flex-1 bg-gray-100" />
+        <span className="text-sm text-gray-300">NutriApp</span>
+        <div className="h-px flex-1 bg-gray-100" />
+      </div>
     </div>
   )
 }

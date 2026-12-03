@@ -57,7 +57,7 @@ export default async function PlansPage({ searchParams }: PlansPageProps) {
         description="Creá y gestioná los planes de tus pacientes"
         action={
           <Link href="/nutritionist/plans/new">
-            <Button className="bg-green-600 hover:bg-green-700 text-white">
+            <Button className="bg-[#F97316] hover:bg-[#EA580C] text-white">
               <Plus className="mr-2 h-4 w-4" />
               Nuevo plan
             </Button>
@@ -73,9 +73,9 @@ export default async function PlansPage({ searchParams }: PlansPageProps) {
             <Link
               key={tab.key}
               href={`/nutritionist/plans?filter=${tab.key}`}
-              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-base font-medium transition-colors ${
                 isActive
-                  ? 'bg-green-600 text-white'
+                  ? 'bg-[#F97316] text-white'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >

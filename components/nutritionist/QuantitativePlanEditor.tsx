@@ -292,7 +292,7 @@ export function QuantitativePlanEditor({
         </Link>
         <div>
           <h1 className="text-xl font-semibold text-gray-900">Nuevo Plan Cuantitativo</h1>
-          <p className="text-sm text-gray-500">{patientName}</p>
+          <p className="text-base text-gray-500">{patientName}</p>
         </div>
       </div>
 
@@ -301,12 +301,12 @@ export function QuantitativePlanEditor({
         <div className="flex w-full flex-col gap-5 lg:w-72 lg:shrink-0">
           {/* Section 1: Caloric calculation */}
           <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-700 uppercase tracking-wide">
+            <h2 className="mb-4 text-base font-semibold text-gray-700 uppercase tracking-wide">
               Cálculo Energético
             </h2>
             <div className="space-y-3">
               <div>
-                <Label className="text-xs text-gray-600">Peso actual (kg)</Label>
+                <Label className="text-sm text-gray-600">Peso actual (kg)</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -314,11 +314,11 @@ export function QuantitativePlanEditor({
                   value={weight}
                   onChange={(e) => setWeight(e.target.value)}
                   placeholder="ej. 65.0"
-                  className="mt-1 h-8 text-sm"
+                  className="mt-1 h-8 text-base"
                 />
               </div>
               <div>
-                <Label className="text-xs text-gray-600">Talla (cm)</Label>
+                <Label className="text-sm text-gray-600">Talla (cm)</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -326,11 +326,11 @@ export function QuantitativePlanEditor({
                   value={height}
                   onChange={(e) => setHeight(e.target.value)}
                   placeholder="ej. 165.0"
-                  className="mt-1 h-8 text-sm"
+                  className="mt-1 h-8 text-base"
                 />
               </div>
               <div>
-                <Label className="text-xs text-gray-600">Edad (años)</Label>
+                <Label className="text-sm text-gray-600">Edad (años)</Label>
                 <Input
                   type="number"
                   step="1"
@@ -338,13 +338,13 @@ export function QuantitativePlanEditor({
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
                   placeholder="ej. 30"
-                  className="mt-1 h-8 text-sm"
+                  className="mt-1 h-8 text-base"
                 />
               </div>
               <div>
-                <Label className="text-xs text-gray-600">Sexo</Label>
+                <Label className="text-sm text-gray-600">Sexo</Label>
                 <Select value={sex} onValueChange={(v) => { if (v) setSex(v as 'male' | 'female') }}>
-                  <SelectTrigger className="mt-1 h-8 text-sm">
+                  <SelectTrigger className="mt-1 h-8 text-base">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -354,7 +354,7 @@ export function QuantitativePlanEditor({
                 </Select>
               </div>
               <div>
-                <Label className="text-xs text-gray-600">Factor de actividad</Label>
+                <Label className="text-sm text-gray-600">Factor de actividad</Label>
                 <Select
                   value={activityFactor.toString()}
                   onValueChange={(v) => {
@@ -363,7 +363,7 @@ export function QuantitativePlanEditor({
                     setVctOverride('')
                   }}
                 >
-                  <SelectTrigger className="mt-1 h-8 text-sm">
+                  <SelectTrigger className="mt-1 h-8 text-base">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -376,7 +376,7 @@ export function QuantitativePlanEditor({
                 </Select>
               </div>
 
-              <div className="rounded-md bg-gray-50 p-3 space-y-2 text-sm">
+              <div className="rounded-md bg-gray-50 p-3 space-y-2 text-base">
                 <div className="flex justify-between">
                   <span className="text-gray-500">MB (Harris-Benedict)</span>
                   <span className="font-medium">{mb !== null ? `${mb} kcal` : '—'}</span>
@@ -384,7 +384,7 @@ export function QuantitativePlanEditor({
               </div>
 
               <div>
-                <Label className="text-xs text-gray-600">VCT (kcal)</Label>
+                <Label className="text-sm text-gray-600">VCT (kcal)</Label>
                 <Input
                   type="number"
                   step="10"
@@ -392,12 +392,12 @@ export function QuantitativePlanEditor({
                   value={vctOverride !== '' ? vctOverride : (defaultVct?.toString() ?? '')}
                   onChange={(e) => setVctOverride(e.target.value)}
                   placeholder={defaultVct !== null ? defaultVct.toString() : 'Completar datos'}
-                  className="mt-1 h-8 text-sm"
+                  className="mt-1 h-8 text-base"
                 />
                 {vctOverride && (
                   <button
                     type="button"
-                    className="mt-1 text-xs text-blue-500 underline"
+                    className="mt-1 text-sm text-blue-500 underline"
                     onClick={() => setVctOverride('')}
                   >
                     Restaurar calculado
@@ -409,34 +409,34 @@ export function QuantitativePlanEditor({
 
           {/* Section 2: Macro prescription */}
           <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-700 uppercase tracking-wide">
+            <h2 className="mb-4 text-base font-semibold text-gray-700 uppercase tracking-wide">
               Prescripción de Macros
             </h2>
             <div className="space-y-3">
               <div>
-                <Label className="text-xs text-gray-600">HC (g/kg)</Label>
+                <Label className="text-sm text-gray-600">HC (g/kg)</Label>
                 <Input
                   type="number"
                   step="0.1"
                   min="0"
                   value={hcPerKg}
                   onChange={(e) => setHcPerKg(e.target.value)}
-                  className="mt-1 h-8 text-sm"
+                  className="mt-1 h-8 text-base"
                 />
               </div>
               <div>
-                <Label className="text-xs text-gray-600">PR (g/kg)</Label>
+                <Label className="text-sm text-gray-600">PR (g/kg)</Label>
                 <Input
                   type="number"
                   step="0.1"
                   min="0"
                   value={prPerKg}
                   onChange={(e) => setPrPerKg(e.target.value)}
-                  className="mt-1 h-8 text-sm"
+                  className="mt-1 h-8 text-base"
                 />
               </div>
 
-              <div className="rounded-md bg-gray-50 p-3 space-y-1 text-xs">
+              <div className="rounded-md bg-gray-50 p-3 space-y-1 text-sm">
                 <div className="flex justify-between">
                   <span className="text-gray-500">HC objetivo</span>
                   <span className="font-medium">{hcTarget !== null ? `${hcTarget.toFixed(1)} g` : '—'}</span>
@@ -455,9 +455,9 @@ export function QuantitativePlanEditor({
                     {grPct !== null ? `${grPct.toFixed(1)}%` : '—'}
                     {grPct !== null && (
                       <Badge
-                        className={`text-xs px-1 py-0 ${
+                        className={`text-sm px-1 py-0 ${
                           grPct >= 20 && grPct <= 35
-                            ? 'bg-green-100 text-green-700'
+                            ? 'bg-[#FED7AA]/60 text-[#EA580C]'
                             : 'bg-red-100 text-red-700'
                         }`}
                       >
@@ -474,7 +474,7 @@ export function QuantitativePlanEditor({
         {/* ── Center panel: Distribution matrix ───────────────────────── */}
         <div className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-white shadow-sm">
           <div className="border-b border-gray-100 p-4">
-            <h2 className="mb-3 text-sm font-semibold text-gray-700 uppercase tracking-wide">
+            <h2 className="mb-3 text-base font-semibold text-gray-700 uppercase tracking-wide">
               Matriz de Distribución
             </h2>
 
@@ -483,7 +483,7 @@ export function QuantitativePlanEditor({
               {meals.map((meal) => (
                 <span
                   key={meal}
-                  className="inline-flex items-center gap-1 rounded-full bg-green-50 border border-green-200 px-2 py-0.5 text-xs font-medium text-green-700"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#FFF7ED] border border-[#F97316]/20 px-2 py-0.5 text-sm font-medium text-[#EA580C]"
                 >
                   {meal}
                   <button
@@ -502,7 +502,7 @@ export function QuantitativePlanEditor({
                   onChange={(e) => setNewMealName(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addMeal() } }}
                   placeholder="Otra comida..."
-                  className="h-7 w-32 text-xs"
+                  className="h-7 w-32 text-sm"
                 />
                 <Button
                   type="button"
@@ -518,7 +518,7 @@ export function QuantitativePlanEditor({
           </div>
 
           <div className="overflow-x-auto p-4">
-            <table className="w-full text-xs">
+            <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-100">
                   <th className="py-1.5 pr-2 text-left font-medium text-gray-600 min-w-[130px]">Grupo</th>
@@ -549,7 +549,7 @@ export function QuantitativePlanEditor({
                             max="20"
                             value={matrix[group.code]?.[meal] ?? 0}
                             onChange={(e) => handleCellChange(group.code, meal, e.target.value)}
-                            className="w-14 rounded border border-gray-200 bg-white px-1 py-0.5 text-center text-xs focus:border-green-400 focus:outline-none focus:ring-1 focus:ring-green-400"
+                            className="w-14 rounded border border-gray-200 bg-white px-1 py-0.5 text-center text-sm focus:border-[#F97316] focus:outline-none focus:ring-1 focus:ring-[#F97316]"
                           />
                         </td>
                       ))}
@@ -567,27 +567,27 @@ export function QuantitativePlanEditor({
               <tfoot>
                 {/* Meal kcal totals */}
                 <tr className="border-t border-gray-200 bg-gray-50">
-                  <td className="py-1.5 pr-2 text-xs font-medium text-gray-500">kcal por comida</td>
+                  <td className="py-1.5 pr-2 text-sm font-medium text-gray-500">kcal por comida</td>
                   {meals.map((meal) => (
-                    <td key={meal} className="py-1.5 px-1 text-center text-xs font-semibold text-gray-700">
+                    <td key={meal} className="py-1.5 px-1 text-center text-sm font-semibold text-gray-700">
                       {Math.round(mealKcalTotals[meal] ?? 0)}
                     </td>
                   ))}
                   <td colSpan={5} />
                 </tr>
                 {/* Grand totals */}
-                <tr className="border-t-2 border-gray-300 bg-green-50">
-                  <td className="py-1.5 pr-2 text-xs font-bold text-gray-700">TOTAL</td>
+                <tr className="border-t-2 border-gray-300 bg-[#FFF7ED]">
+                  <td className="py-1.5 pr-2 text-sm font-bold text-gray-700">TOTAL</td>
                   {meals.map((meal) => (
                     <td key={meal} className="py-1.5 px-1" />
                   ))}
-                  <td className="py-1.5 px-1 text-center text-xs font-bold text-gray-800">
+                  <td className="py-1.5 px-1 text-center text-sm font-bold text-gray-800">
                     {sortedGroups.reduce((acc, g) => acc + (groupTotals[g.code]?.ic ?? 0), 0).toFixed(1)}
                   </td>
-                  <td className="py-1.5 px-1 text-center text-xs font-bold text-green-700">{grandTotals.hc.toFixed(1)}</td>
-                  <td className="py-1.5 px-1 text-center text-xs font-bold text-green-700">{grandTotals.pr.toFixed(1)}</td>
-                  <td className="py-1.5 px-1 text-center text-xs font-bold text-green-700">{grandTotals.gr.toFixed(1)}</td>
-                  <td className="py-1.5 px-1 text-center text-xs font-bold text-green-700">{Math.round(grandTotals.kcal)}</td>
+                  <td className="py-1.5 px-1 text-center text-sm font-bold text-[#EA580C]">{grandTotals.hc.toFixed(1)}</td>
+                  <td className="py-1.5 px-1 text-center text-sm font-bold text-[#EA580C]">{grandTotals.pr.toFixed(1)}</td>
+                  <td className="py-1.5 px-1 text-center text-sm font-bold text-[#EA580C]">{grandTotals.gr.toFixed(1)}</td>
+                  <td className="py-1.5 px-1 text-center text-sm font-bold text-[#EA580C]">{Math.round(grandTotals.kcal)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -597,7 +597,7 @@ export function QuantitativePlanEditor({
         {/* ── Right panel: Validation ──────────────────────────────────── */}
         <div className="flex w-full flex-col gap-4 lg:w-52 lg:shrink-0">
           <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-700 uppercase tracking-wide">
+            <h2 className="mb-4 text-base font-semibold text-gray-700 uppercase tracking-wide">
               Validación
             </h2>
 
@@ -635,43 +635,43 @@ export function QuantitativePlanEditor({
 
             <div className="mt-5 flex justify-center">
               {validation.allPass ? (
-                <Badge className="bg-green-500 text-white text-sm px-4 py-1.5">APROBADO</Badge>
+                <Badge className="bg-[#F97316] text-white text-base px-4 py-1.5">APROBADO</Badge>
               ) : validation.anyFail ? (
-                <Badge className="bg-yellow-400 text-yellow-900 text-sm px-4 py-1.5">AJUSTAR</Badge>
+                <Badge className="bg-yellow-400 text-yellow-900 text-base px-4 py-1.5">AJUSTAR</Badge>
               ) : (
-                <Badge className="bg-gray-100 text-gray-500 text-sm px-4 py-1.5">—</Badge>
+                <Badge className="bg-gray-100 text-gray-500 text-base px-4 py-1.5">—</Badge>
               )}
             </div>
           </div>
 
           {/* Plan metadata + save */}
           <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-700 uppercase tracking-wide">
+            <h2 className="mb-4 text-base font-semibold text-gray-700 uppercase tracking-wide">
               Guardar Plan
             </h2>
             <div className="space-y-3">
               <div>
-                <Label className="text-xs text-gray-600">Título del plan</Label>
+                <Label className="text-sm text-gray-600">Título del plan</Label>
                 <Input
                   value={planTitle}
                   onChange={(e) => setPlanTitle(e.target.value)}
                   placeholder="Nombre del plan"
-                  className="mt-1 h-8 text-sm"
+                  className="mt-1 h-8 text-base"
                 />
               </div>
               <div>
-                <Label className="text-xs text-gray-600">Válido desde (opc.)</Label>
+                <Label className="text-sm text-gray-600">Válido desde (opc.)</Label>
                 <Input
                   type="date"
                   value={validFrom}
                   onChange={(e) => setValidFrom(e.target.value)}
-                  className="mt-1 h-8 text-sm"
+                  className="mt-1 h-8 text-base"
                 />
               </div>
               <Button
                 onClick={handleSave}
                 disabled={saving || !planTitle.trim()}
-                className="w-full bg-green-600 hover:bg-green-700 text-white"
+                className="w-full"
               >
                 {saving ? 'Guardando...' : 'Guardar Plan'}
               </Button>
@@ -699,7 +699,7 @@ function ValidationRow({ label, target, actual, tolerance, unit, roundValues }: 
 
   if (target === null) {
     return (
-      <div className="text-xs">
+      <div className="text-sm">
         <div className="flex justify-between mb-0.5">
           <span className="font-medium text-gray-700">{label}</span>
           <span className="text-gray-400">—</span>
@@ -713,10 +713,10 @@ function ValidationRow({ label, target, actual, tolerance, unit, roundValues }: 
   const ok = Math.abs(delta) <= tolerance
 
   return (
-    <div className={`rounded-md p-2 text-xs ${ok ? 'bg-green-50' : 'bg-red-50'}`}>
+    <div className={`rounded-md p-2 text-sm ${ok ? 'bg-[#FFF7ED]' : 'bg-red-50'}`}>
       <div className="flex justify-between mb-0.5">
         <span className="font-medium text-gray-700">{label}</span>
-        <span className={`font-semibold ${ok ? 'text-green-700' : 'text-red-700'}`}>
+        <span className={`font-semibold ${ok ? 'text-[#EA580C]' : 'text-red-700'}`}>
           {delta > 0 ? '+' : ''}{display(delta)} {unit}
         </span>
       </div>

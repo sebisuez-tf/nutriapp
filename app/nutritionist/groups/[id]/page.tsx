@@ -60,24 +60,24 @@ export default async function GroupDetailPage({ params }: GroupDetailPageProps) 
 
       {/* Aggregate metrics */}
       {metrics.member_count > 0 && (
-        <div className="grid grid-cols-3 gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div className="grid grid-cols-3 gap-4 rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
           <div className="text-center">
             <p className="text-2xl font-bold text-gray-900">
               {metrics.avg_weight ? `${Number(metrics.avg_weight).toFixed(1)} kg` : '—'}
             </p>
-            <p className="text-xs text-gray-500">Peso promedio</p>
+            <p className="text-sm text-gray-500">Peso promedio</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-bold text-orange-600">
               {metrics.avg_body_fat ? `${Number(metrics.avg_body_fat).toFixed(1)}%` : '—'}
             </p>
-            <p className="text-xs text-gray-500">% grasa prom.</p>
+            <p className="text-sm text-gray-500">% grasa prom.</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-bold text-blue-600">
               {metrics.avg_muscle_mass ? `${Number(metrics.avg_muscle_mass).toFixed(1)} kg` : '—'}
             </p>
-            <p className="text-xs text-gray-500">Músculo prom.</p>
+            <p className="text-sm text-gray-500">Músculo prom.</p>
           </div>
         </div>
       )}
@@ -90,31 +90,31 @@ export default async function GroupDetailPage({ params }: GroupDetailPageProps) 
           {members.length === 0 ? (
             <div className="rounded-xl border-2 border-dashed border-gray-200 p-8 text-center">
               <Users className="mx-auto mb-2 h-8 w-8 text-gray-300" />
-              <p className="text-sm text-gray-400">Sin miembros aún.</p>
+              <p className="text-base text-gray-400">Sin miembros aún.</p>
             </div>
           ) : (
-            <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+            <div className="divide-y divide-gray-100 rounded-xl border border-gray-200/80 bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] overflow-hidden">
               {members.map((member) => (
                 <div key={member.id} className="flex items-center gap-4 p-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700 text-sm font-semibold">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FED7AA]/60 text-[#EA580C] text-base font-semibold">
                     {(member.first_name ?? '?')[0]}{(member.last_name ?? '?')[0]}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-gray-900">
                       {member.first_name} {member.last_name}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-sm text-gray-500">
                       Desde {formatDate(member.joined_at)}
                     </p>
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-gray-500">
+                  <div className="flex items-center gap-3 text-sm text-gray-500">
                     {member.latest_weight && (
                       <span>{parseFloat(member.latest_weight).toFixed(1)} kg</span>
                     )}
                     {member.is_active ? (
-                      <Badge className="bg-green-100 text-green-700 text-xs">Activo</Badge>
+                      <Badge className="bg-[#FED7AA]/60 text-[#EA580C] text-sm">Activo</Badge>
                     ) : (
-                      <Badge className="bg-gray-100 text-gray-600 text-xs">Inactivo</Badge>
+                      <Badge className="bg-gray-100 text-gray-600 text-sm">Inactivo</Badge>
                     )}
                   </div>
                   <form>
@@ -140,8 +140,8 @@ export default async function GroupDetailPage({ params }: GroupDetailPageProps) 
         <div className="space-y-4">
           {/* Add patient */}
           {availablePatients.length > 0 && (
-            <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm space-y-3">
-              <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+            <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] space-y-3">
+              <h3 className="text-base font-semibold text-gray-700 flex items-center gap-2">
                 <UserPlus className="h-4 w-4" />
                 Agregar paciente
               </h3>
@@ -154,12 +154,12 @@ export default async function GroupDetailPage({ params }: GroupDetailPageProps) 
                         'use server'
                         await addPatientToGroupAction(id, p.id)
                       }}
-                      className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm text-left hover:bg-gray-50 transition-colors"
+                      className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-base text-left hover:bg-gray-50 transition-colors"
                     >
                       <span className="text-gray-700">
                         {p.first_name} {p.last_name}
                       </span>
-                      <Plus className="h-3.5 w-3.5 text-green-600" />
+                      <Plus className="h-3.5 w-3.5 text-[#F97316]" />
                     </button>
                   </form>
                 ))}
@@ -168,12 +168,12 @@ export default async function GroupDetailPage({ params }: GroupDetailPageProps) 
           )}
 
           {/* Invite coordinator */}
-          <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm space-y-3">
-            <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+          <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] space-y-3">
+            <h3 className="text-base font-semibold text-gray-700 flex items-center gap-2">
               <Mail className="h-4 w-4" />
               Invitar coordinador
             </h3>
-            <p className="text-xs text-gray-500">
+            <p className="text-sm text-gray-500">
               El coordinador podrá ver los datos del grupo sin acceso a información clínica individual.
             </p>
             <form className="space-y-2">
@@ -182,7 +182,7 @@ export default async function GroupDetailPage({ params }: GroupDetailPageProps) 
                 name="email"
                 required
                 placeholder="coordinador@email.com"
-                className="w-full rounded-md border border-gray-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full rounded-md border border-gray-200 px-3 py-1.5 text-base focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               />
               <button
                 type="submit"
@@ -191,7 +191,7 @@ export default async function GroupDetailPage({ params }: GroupDetailPageProps) 
                   const email = fd.get('email') as string
                   await inviteCoordinatorAction(id, email)
                 }}
-                className="w-full rounded-md bg-green-600 py-1.5 text-sm font-medium text-white hover:bg-green-700 transition-colors"
+                className="w-full rounded-md bg-[#F97316] py-1.5 text-base font-medium text-white hover:bg-[#EA580C] transition-colors"
               >
                 Invitar
               </button>
@@ -199,9 +199,9 @@ export default async function GroupDetailPage({ params }: GroupDetailPageProps) 
           </div>
 
           {group.description && (
-            <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-              <h3 className="mb-2 text-sm font-semibold text-gray-700">Descripción</h3>
-              <p className="text-sm text-gray-600">{group.description}</p>
+            <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+              <h3 className="mb-2 text-base font-semibold text-gray-700">Descripción</h3>
+              <p className="text-base text-gray-600">{group.description}</p>
             </div>
           )}
         </div>

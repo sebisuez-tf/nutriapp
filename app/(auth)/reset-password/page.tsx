@@ -49,7 +49,7 @@ export default function ResetPasswordPage() {
           <CheckCircle2 className="h-6 w-6 text-green-600" />
         </div>
         <h1 className="text-xl font-bold text-gray-900">Contraseña actualizada</h1>
-        <p className="text-sm text-gray-500">
+        <p className="text-base text-gray-500">
           Tu contraseña se actualizó exitosamente. Ya podés iniciar sesión.
         </p>
         <Link href="/login">
@@ -64,7 +64,7 @@ export default function ResetPasswordPage() {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
       <h1 className="mb-1 text-2xl font-bold text-gray-900">Nueva contraseña</h1>
-      <p className="mb-6 text-sm text-gray-500">
+      <p className="mb-6 text-base text-gray-500">
         Elegí una contraseña segura para tu cuenta.
       </p>
 
@@ -88,7 +88,7 @@ export default function ResetPasswordPage() {
             </button>
           </div>
           {errors.password && (
-            <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>
+            <p className="mt-1 text-sm text-red-500">{errors.password.message}</p>
           )}
         </div>
 
@@ -111,7 +111,7 @@ export default function ResetPasswordPage() {
             </button>
           </div>
           {errors.confirmPassword && (
-            <p className="mt-1 text-xs text-red-500">{errors.confirmPassword.message}</p>
+            <p className="mt-1 text-sm text-red-500">{errors.confirmPassword.message}</p>
           )}
         </div>
 

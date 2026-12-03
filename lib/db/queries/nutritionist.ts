@@ -1,5 +1,5 @@
 import { db } from '@/lib/db'
-import { nutritionists, patients, appointments, measurements, profiles } from '@/lib/db/schema'
+import { nutritionists, patients, appointments, measurements, profiles, mealPlans } from '@/lib/db/schema'
 import { eq, and, gte, lte, ilike, or, sql, count } from 'drizzle-orm'
 import type { Nutritionist } from '@/lib/db/schema'
 
@@ -238,4 +238,41 @@ export async function getNutritionistWithProfile(nutritionistId: string) {
     .limit(1)
 
   return result[0] ?? null
+}
+
+export async function getPatientsForExport(nutritionistId: string) {
+  const allPatients = await db
+    .select()
+    .from(patients)
+    .where(eq(patients.nutritionist_id, nutritionistId))
+    .orderBy(patients.last_name, patients.first_name)
+
+  const enriched = await Promise.all(
+    allPatients.map(async (p) => {
+      const [lastMeasurement, activePlan] = await Promise.all([
+        db
+          .select({
+            measured_at: measurements.measured_at,
+            weight_kg: measurements.weight_kg,
+            bmi: measurements.bmi,
+          })
+          .from(measurements)
+          .where(eq(measurements.patient_id, p.id))
+          .orderBy(sql`${measurements.measured_at} DESC`)
+          .limit(1),
+        db
+          .select({ title: mealPlans.title })
+          .from(mealPlans)
+          .where(and(eq(mealPlans.patient_id, p.id), eq(mealPlans.status, 'active')))
+          .limit(1),
+      ])
+      return {
+        ...p,
+        lastMeasurement: lastMeasurement[0] ?? null,
+        activePlanTitle: activePlan[0]?.title ?? null,
+      }
+    })
+  )
+
+  return enriched
 }

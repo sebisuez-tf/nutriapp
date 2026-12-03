@@ -27,8 +27,8 @@ const PLANS = [
     price: '$12.000',
     period: '/mes',
     description: 'El más elegido por nutricionistas independientes',
-    color: 'border-green-500 ring-2 ring-green-500',
-    buttonClass: 'bg-green-600 hover:bg-green-700 text-white',
+    color: 'border-[#F97316] ring-2 ring-[#F97316]',
+    buttonClass: 'bg-[#F97316] hover:bg-[#EA580C] text-white',
     buttonVariant: 'default' as const,
     features: [
       'Hasta 50 pacientes',
@@ -104,7 +104,7 @@ export function PricingSection() {
             >
               {plan.highlight && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="rounded-full bg-green-600 px-3 py-0.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-[#F97316] px-3 py-0.5 text-sm font-bold text-white">
                     Más popular
                   </span>
                 </div>
@@ -115,16 +115,16 @@ export function PricingSection() {
                 <div className="mt-1 flex items-baseline gap-1">
                   <span className="text-2xl font-extrabold text-gray-900">{plan.price}</span>
                   {plan.period && (
-                    <span className="text-sm text-gray-500">{plan.period}</span>
+                    <span className="text-base text-gray-500">{plan.period}</span>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-gray-500">{plan.description}</p>
+                <p className="mt-1 text-sm text-gray-500">{plan.description}</p>
               </div>
 
               <ul className="mb-6 flex-1 space-y-2">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm text-gray-600">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-green-500 mt-0.5" />
+                  <li key={feature} className="flex items-start gap-2 text-base text-gray-600">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F97316] mt-0.5" />
                     {feature}
                   </li>
                 ))}
@@ -142,7 +142,7 @@ export function PricingSection() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-xs text-gray-400">
+        <p className="mt-8 text-center text-sm text-gray-400">
           Precios en ARS. IVA no incluido. * Los pagos en línea estarán disponibles próximamente.
         </p>
       </div>

@@ -29,7 +29,7 @@ export function AdminSidebar() {
       {/* Logo */}
       <div className="flex h-16 items-center border-b border-gray-100 px-5">
         <AppLogo size="md" />
-        <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+        <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-sm font-medium text-gray-600">
           Admin
         </span>
       </div>
@@ -44,7 +44,7 @@ export function AdminSidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
                 isActive
                   ? 'bg-gray-900 text-white'
                   : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
@@ -63,7 +63,7 @@ export function AdminSidebar() {
         <form action={logoutAction}>
           <button
             type="submit"
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900"
           >
             <LogOut className="h-4 w-4" />
             <span>Cerrar sesión</span>

@@ -149,11 +149,11 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
   return (
     <div className="space-y-4">
       {/* Composition card */}
-      <div className="rounded-lg border border-green-100 bg-green-50 px-4 py-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-green-700 mb-1">
+      <div className="rounded-lg border border-[#F97316]/15 bg-[#FFF7ED] px-4 py-3">
+        <p className="text-sm font-semibold uppercase tracking-wide text-[#EA580C] mb-1">
           Composición por 1 IC
         </p>
-        <div className="flex flex-wrap gap-4 text-sm text-green-800">
+        <div className="flex flex-wrap gap-4 text-base text-[#EA580C]">
           <span>
             <span className="font-medium">HC:</span> {isNaN(carbsVal) ? '—' : carbsVal.toFixed(1)}g
           </span>
@@ -172,13 +172,13 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
       {/* Foods list */}
       {visibleFoods.length === 0 && !showAddForm ? (
         <div className="rounded-lg border-2 border-dashed border-gray-200 py-8 text-center">
-          <p className="text-sm text-gray-400">
+          <p className="text-base text-gray-400">
             {q ? 'Sin resultados para esta búsqueda' : 'No hay alimentos en este grupo'}
           </p>
         </div>
       ) : (
         <div className="overflow-hidden rounded-lg border border-gray-200">
-          <table className="w-full text-sm">
+          <table className="w-full text-base">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-3 py-2 text-left font-medium text-gray-600">Alimento</th>
@@ -202,7 +202,7 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
                         onChange={(e) =>
                           setEditState((s) => ({ ...s, food_name: e.target.value }))
                         }
-                        className="h-7 text-sm"
+                        className="h-7 text-base"
                         disabled={isPending}
                       />
                     </td>
@@ -212,7 +212,7 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
                         onChange={(e) =>
                           setEditState((s) => ({ ...s, portion_description: e.target.value }))
                         }
-                        className="h-7 text-sm"
+                        className="h-7 text-base"
                         disabled={isPending}
                       />
                     </td>
@@ -223,7 +223,7 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
                           setEditState((s) => ({ ...s, portion_grams: e.target.value }))
                         }
                         type="number"
-                        className="h-7 w-20 text-sm"
+                        className="h-7 w-20 text-base"
                         disabled={isPending}
                       />
                     </td>
@@ -233,7 +233,7 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
                         onChange={(e) =>
                           setEditState((s) => ({ ...s, notes: e.target.value }))
                         }
-                        className="h-7 text-sm"
+                        className="h-7 text-base"
                         disabled={isPending}
                       />
                     </td>
@@ -242,7 +242,7 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="h-7 w-7 text-green-600 hover:text-green-700"
+                          className="h-7 w-7 text-[#F97316] hover:text-[#EA580C]"
                           onClick={() => handleSaveEdit(food.id)}
                           disabled={isPending}
                           title="Guardar"
@@ -269,7 +269,7 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
                     <td className="px-3 py-2 text-gray-500 hidden sm:table-cell">
                       {food.portion_grams ? `${parseFloat(food.portion_grams).toFixed(0)}g` : '—'}
                     </td>
-                    <td className="px-3 py-2 text-gray-400 hidden md:table-cell text-xs">
+                    <td className="px-3 py-2 text-gray-400 hidden md:table-cell text-sm">
                       {food.notes ?? '—'}
                     </td>
                     <td className="px-3 py-2">
@@ -306,49 +306,49 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
 
       {/* Add food form */}
       {showAddForm ? (
-        <div className="rounded-lg border border-green-200 bg-green-50 p-4 space-y-3">
-          <p className="text-sm font-semibold text-green-700">Agregar alimento</p>
+        <div className="rounded-lg border border-[#F97316]/20 bg-[#FFF7ED] p-4 space-y-3">
+          <p className="text-base font-semibold text-[#EA580C]">Agregar alimento</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
-              <Label className="text-xs text-gray-600">Alimento *</Label>
+              <Label className="text-sm text-gray-600">Alimento *</Label>
               <Input
                 placeholder="Ej: Arroz blanco cocido"
                 value={addState.food_name}
                 onChange={(e) => setAddState((s) => ({ ...s, food_name: e.target.value }))}
-                className="h-8 text-sm"
+                className="h-8 text-base"
                 disabled={isPending}
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs text-gray-600">Porción *</Label>
+              <Label className="text-sm text-gray-600">Porción *</Label>
               <Input
                 placeholder="Ej: 1/3 taza"
                 value={addState.portion_description}
                 onChange={(e) =>
                   setAddState((s) => ({ ...s, portion_description: e.target.value }))
                 }
-                className="h-8 text-sm"
+                className="h-8 text-base"
                 disabled={isPending}
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs text-gray-600">Gramos (opcional)</Label>
+              <Label className="text-sm text-gray-600">Gramos (opcional)</Label>
               <Input
                 placeholder="Ej: 50"
                 type="number"
                 value={addState.portion_grams}
                 onChange={(e) => setAddState((s) => ({ ...s, portion_grams: e.target.value }))}
-                className="h-8 text-sm"
+                className="h-8 text-base"
                 disabled={isPending}
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs text-gray-600">Notas (opcional)</Label>
+              <Label className="text-sm text-gray-600">Notas (opcional)</Label>
               <Input
                 placeholder="Observaciones"
                 value={addState.notes}
                 onChange={(e) => setAddState((s) => ({ ...s, notes: e.target.value }))}
-                className="h-8 text-sm"
+                className="h-8 text-base"
                 disabled={isPending}
               />
             </div>
@@ -356,7 +356,7 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
           <div className="flex gap-2">
             <Button
               size="sm"
-              className="bg-green-600 hover:bg-green-700 text-white"
+              className="bg-[#F97316] hover:bg-[#EA580C] text-white"
               onClick={handleAdd}
               disabled={isPending}
             >
@@ -379,7 +379,7 @@ export function ExchangeGroupPanel({ group, searchQuery = '' }: ExchangeGroupPan
         <Button
           size="sm"
           variant="outline"
-          className="gap-1.5 border-green-300 text-green-700 hover:bg-green-50"
+          className="gap-1.5 border-[#F97316]/30 text-[#F97316] hover:bg-[#FFF7ED]"
           onClick={() => setShowAddForm(true)}
           disabled={isPending}
         >

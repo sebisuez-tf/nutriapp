@@ -85,11 +85,11 @@ export default function RegisterPage() {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
       <h1 className="mb-1 text-2xl font-bold text-gray-900">Completar registro</h1>
-      <p className="mb-2 text-sm text-gray-500">
+      <p className="mb-2 text-base text-gray-500">
         Completá tu perfil para acceder a NutriApp.
       </p>
       {email && (
-        <div className="mb-6 rounded-lg bg-green-50 border border-green-200 px-3 py-2 text-sm text-green-700">
+        <div className="mb-6 rounded-lg bg-green-50 border border-green-200 px-3 py-2 text-base text-green-700">
           Registrando: <strong>{email}</strong>
         </div>
       )}
@@ -105,7 +105,7 @@ export default function RegisterPage() {
             placeholder="Lic. María García"
           />
           {errors.full_name && (
-            <p className="mt-1 text-xs text-red-500">{errors.full_name.message}</p>
+            <p className="mt-1 text-sm text-red-500">{errors.full_name.message}</p>
           )}
         </div>
 
@@ -129,7 +129,7 @@ export default function RegisterPage() {
             </button>
           </div>
           {errors.password && (
-            <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>
+            <p className="mt-1 text-sm text-red-500">{errors.password.message}</p>
           )}
         </div>
 
@@ -144,7 +144,7 @@ export default function RegisterPage() {
             placeholder="Repetí la contraseña"
           />
           {errors.confirmPassword && (
-            <p className="mt-1 text-xs text-red-500">{errors.confirmPassword.message}</p>
+            <p className="mt-1 text-sm text-red-500">{errors.confirmPassword.message}</p>
           )}
         </div>
 

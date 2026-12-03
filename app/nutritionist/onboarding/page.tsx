@@ -71,11 +71,11 @@ export default function OnboardingPage() {
             {STEPS.map((s) => (
               <div
                 key={s.id}
-                className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors ${
+                className={`flex h-8 w-8 items-center justify-center rounded-full text-base font-medium transition-colors ${
                   s.id < step
-                    ? 'bg-green-600 text-white'
+                    ? 'bg-[#F97316] text-white'
                     : s.id === step
-                    ? 'bg-green-600 text-white ring-4 ring-green-100'
+                    ? 'bg-[#F97316] text-white ring-4 ring-[#F97316]/15'
                     : 'bg-gray-200 text-gray-500'
                 }`}
               >
@@ -85,14 +85,14 @@ export default function OnboardingPage() {
           </div>
           <div className="h-2 rounded-full bg-gray-200">
             <div
-              className="h-2 rounded-full bg-green-600 transition-all duration-300"
+              className="h-2 rounded-full bg-[#F97316] transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
 
         {/* Step Card */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-gray-200/80 bg-white p-8 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
           {/* Step 1: Welcome + Name */}
           {step === 1 && (
             <div className="space-y-6">
@@ -118,7 +118,7 @@ export default function OnboardingPage() {
               </div>
               <Button
                 onClick={handleNext}
-                className="w-full bg-green-600 hover:bg-green-700 text-white"
+                className="w-full"
               >
                 Continuar
                 <ChevronRight className="ml-1 h-4 w-4" />
@@ -187,7 +187,7 @@ export default function OnboardingPage() {
                   style={{ backgroundColor: formData.primary_color }}
                 >
                   <p className="font-semibold">{formData.business_name || 'Mi Consultorio'}</p>
-                  <p className="text-sm opacity-80">Vista previa del color</p>
+                  <p className="text-base opacity-80">Vista previa del color</p>
                 </div>
               </div>
 
@@ -198,7 +198,7 @@ export default function OnboardingPage() {
                 </Button>
                 <Button
                   onClick={handleBrandingSubmit}
-                  className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                  className="flex-1"
                   disabled={isLoading}
                 >
                   {isLoading ? 'Guardando...' : 'Guardar y continuar'}
@@ -219,7 +219,7 @@ export default function OnboardingPage() {
               </div>
 
               <div className="rounded-lg border-2 border-dashed border-gray-200 p-6 text-center">
-                <p className="text-gray-500 text-sm">
+                <p className="text-gray-500 text-base">
                   Agregá pacientes desde el panel principal una vez que completes el setup.
                 </p>
               </div>
@@ -244,8 +244,8 @@ export default function OnboardingPage() {
           {step === 4 && (
             <div className="space-y-6 text-center">
               <div className="flex justify-center">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
-                  <CheckCircle2 className="h-10 w-10 text-green-600" />
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#FFF7ED]">
+                  <CheckCircle2 className="h-10 w-10 text-[#F97316]" />
                 </div>
               </div>
               <div>
@@ -257,7 +257,7 @@ export default function OnboardingPage() {
               </div>
               <Button
                 onClick={handleFinish}
-                className="w-full bg-green-600 hover:bg-green-700 text-white"
+                className="w-full"
                 size="lg"
               >
                 Ir al Dashboard
@@ -267,7 +267,7 @@ export default function OnboardingPage() {
           )}
         </div>
 
-        <p className="mt-4 text-center text-xs text-gray-400">
+        <p className="mt-4 text-center text-sm text-gray-400">
           Paso {step} de {STEPS.length}
         </p>
       </div>

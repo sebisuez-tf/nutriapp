@@ -98,7 +98,7 @@ export function AppointmentForm({
           </SelectContent>
         </Select>
         {errors.patient_id && (
-          <p className="mt-1 text-xs text-red-500">{errors.patient_id.message}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.patient_id.message}</p>
         )}
       </div>
 
@@ -113,7 +113,7 @@ export function AppointmentForm({
           className="mt-1"
         />
         {errors.scheduled_at && (
-          <p className="mt-1 text-xs text-red-500">{errors.scheduled_at.message}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.scheduled_at.message}</p>
         )}
       </div>
 
@@ -131,7 +131,7 @@ export function AppointmentForm({
             defaultValue={60}
           />
           {errors.duration_minutes && (
-            <p className="mt-1 text-xs text-red-500">{errors.duration_minutes.message}</p>
+            <p className="mt-1 text-sm text-red-500">{errors.duration_minutes.message}</p>
           )}
         </div>
         <div>
@@ -169,7 +169,7 @@ export function AppointmentForm({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-green-600 hover:bg-green-700 text-white"
+        className="w-full bg-[#F97316] hover:bg-[#EA580C] text-white"
       >
         {isSubmitting ? 'Agendando...' : 'Agendar turno'}
       </Button>

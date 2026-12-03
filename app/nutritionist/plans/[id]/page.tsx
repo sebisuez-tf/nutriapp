@@ -63,6 +63,7 @@ import {
   Zap,
   ChevronsUpDown,
   Check,
+  Download,
 } from 'lucide-react'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -146,20 +147,20 @@ function SortableItem({
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-gray-800 truncate">{item.food_name}</span>
+          <span className="text-base font-medium text-gray-800 truncate">{item.food_name}</span>
           {item.quantity && item.unit && (
-            <span className="text-xs text-gray-500">
+            <span className="text-sm text-gray-500">
               {item.quantity} {item.unit}
             </span>
           )}
           {item.is_optional && (
-            <Badge variant="outline" className="text-xs py-0 h-4">
+            <Badge variant="outline" className="text-sm py-0 h-4">
               opcional
             </Badge>
           )}
         </div>
         {(item.calories || item.protein_g || item.carbs_g || item.fat_g) && (
-          <div className="flex gap-3 text-xs text-gray-400 mt-0.5">
+          <div className="flex gap-3 text-sm text-gray-400 mt-0.5">
             {item.calories && <span>{parseFloat(item.calories).toFixed(0)} kcal</span>}
             {item.protein_g && <span>{parseFloat(item.protein_g).toFixed(0)}g P</span>}
             {item.carbs_g && <span>{parseFloat(item.carbs_g).toFixed(0)}g HC</span>}
@@ -167,7 +168,7 @@ function SortableItem({
           </div>
         )}
         {item.alternatives && (
-          <p className="text-xs text-gray-400 mt-0.5">Alt: {item.alternatives}</p>
+          <p className="text-sm text-gray-400 mt-0.5">Alt: {item.alternatives}</p>
         )}
       </div>
 
@@ -232,7 +233,7 @@ function AddItemForm({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="ghost" size="sm" className="mt-1 h-7 text-xs text-green-700" />}>
+      <DialogTrigger render={<Button variant="ghost" size="sm" className="mt-1 h-7 text-sm text-[#EA580C]" />}>
         <Plus className="mr-1 h-3 w-3" />
         Agregar alimento
       </DialogTrigger>
@@ -296,7 +297,7 @@ function AddItemForm({
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-green-600 hover:bg-green-700 text-white"
+            className="w-full bg-[#F97316] hover:bg-[#EA580C] text-white"
           >
             {isSubmitting ? 'Agregando...' : 'Agregar'}
           </Button>
@@ -367,7 +368,7 @@ function SlotCard({
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div className="rounded-xl border border-gray-200/80 bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
       {/* Slot header */}
       <div className="flex items-center gap-2 p-3 border-b border-gray-100">
         <button
@@ -382,9 +383,9 @@ function SlotCard({
           )}
           <span className="font-medium text-gray-800">{slot.name}</span>
           {slot.time_of_day && (
-            <span className="text-xs text-gray-400">{slot.time_of_day}</span>
+            <span className="text-sm text-gray-400">{slot.time_of_day}</span>
           )}
-          <Badge variant="outline" className="ml-auto text-xs">
+          <Badge variant="outline" className="ml-auto text-sm">
             {localItems.length} alimento{localItems.length !== 1 ? 's' : ''}
           </Badge>
         </button>
@@ -416,7 +417,7 @@ function SlotCard({
           </DndContext>
 
           {localItems.length === 0 && (
-            <p className="py-2 text-center text-xs text-gray-400">
+            <p className="py-2 text-center text-sm text-gray-400">
               Sin alimentos. Agregá uno abajo.
             </p>
           )}
@@ -558,7 +559,7 @@ export default function PlanEditorPage() {
             <Badge
               className={
                 plan.status === 'active'
-                  ? 'bg-green-100 text-green-700'
+                  ? 'bg-[#FED7AA]/60 text-[#EA580C]'
                   : plan.status === 'draft'
                   ? 'bg-gray-100 text-gray-700'
                   : 'bg-yellow-100 text-yellow-700'
@@ -571,11 +572,17 @@ export default function PlanEditorPage() {
                 : 'Inactivo'}
             </Badge>
           </div>
-          <p className="text-sm text-gray-500 mt-0.5">
+          <p className="text-base text-gray-500 mt-0.5">
             {slots.length} momento{slots.length !== 1 ? 's' : ''} · {allItems.length} alimento
             {allItems.length !== 1 ? 's' : ''}
           </p>
         </div>
+        <a href={`/api/export/plan/${planId}`} download>
+          <Button variant="outline" size="sm" className="mt-0.5">
+            <Download className="mr-1 h-4 w-4" />
+            Descargar PDF
+          </Button>
+        </a>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
@@ -583,7 +590,7 @@ export default function PlanEditorPage() {
         <div className="space-y-4">
           {slots.length === 0 && (
             <div className="rounded-xl border-2 border-dashed border-gray-200 p-8 text-center">
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-400 text-base">
                 Sin momentos. Agregá el primer momento del día abajo.
               </p>
             </div>
@@ -611,7 +618,7 @@ export default function PlanEditorPage() {
               type="button"
               onClick={handleAddSlot}
               disabled={addingSlot || !newSlotName.trim()}
-              className="bg-green-600 hover:bg-green-700 text-white whitespace-nowrap"
+              className="bg-[#F97316] hover:bg-[#EA580C] text-white whitespace-nowrap"
             >
               <Plus className="mr-1 h-4 w-4" />
               Agregar momento
@@ -633,16 +640,16 @@ export default function PlanEditorPage() {
 
           {/* Activate plan */}
           {plan.status !== 'active' && (
-            <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm space-y-3">
-              <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                <Zap className="h-4 w-4 text-green-600" />
+            <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] space-y-3">
+              <h3 className="text-base font-semibold text-gray-700 flex items-center gap-2">
+                <Zap className="h-4 w-4 text-[#F97316]" />
                 Activar para paciente
               </h3>
-              <p className="text-xs text-gray-500">
+              <p className="text-sm text-gray-500">
                 Asigná este plan a un paciente y actívalo como plan vigente.
               </p>
               <Popover open={patientComboOpen} onOpenChange={setPatientComboOpen}>
-                <PopoverTrigger render={<Button variant="outline" role="combobox" aria-expanded={patientComboOpen} className="w-full justify-between text-xs font-normal" size="sm" />}>
+                <PopoverTrigger render={<Button variant="outline" role="combobox" aria-expanded={patientComboOpen} className="w-full justify-between text-sm font-normal" size="sm" />}>
                   {activatingPatientId
                     ? (patients.find((p) => p.id === activatingPatientId)?.name ?? 'Paciente seleccionado')
                     : 'Seleccionar paciente...'}
@@ -650,9 +657,9 @@ export default function PlanEditorPage() {
                 </PopoverTrigger>
                 <PopoverContent className="w-64 p-0" align="start">
                   <Command>
-                    <CommandInput placeholder="Buscar paciente..." className="h-8 text-xs" />
+                    <CommandInput placeholder="Buscar paciente..." className="h-8 text-sm" />
                     <CommandList>
-                      <CommandEmpty className="py-3 text-center text-xs text-gray-500">
+                      <CommandEmpty className="py-3 text-center text-sm text-gray-500">
                         Sin resultados
                       </CommandEmpty>
                       <CommandGroup>
@@ -664,7 +671,7 @@ export default function PlanEditorPage() {
                               setActivatingPatientId(p.id)
                               setPatientComboOpen(false)
                             }}
-                            className="text-xs"
+                            className="text-sm"
                           >
                             <Check
                               className={`mr-2 h-3.5 w-3.5 ${activatingPatientId === p.id ? 'opacity-100' : 'opacity-0'}`}
@@ -681,25 +688,25 @@ export default function PlanEditorPage() {
                 type="button"
                 onClick={handleActivate}
                 disabled={activating || !activatingPatientId.trim()}
-                className="w-full bg-green-600 hover:bg-green-700 text-white"
+                className="w-full bg-[#F97316] hover:bg-[#EA580C] text-white"
                 size="sm"
               >
                 {activating ? 'Activando...' : 'Activar plan'}
               </Button>
-              <p className="text-xs text-gray-400">
+              <p className="text-sm text-gray-400">
                 Tip: podés activar el plan desde la ficha del paciente.
               </p>
             </div>
           )}
 
           {plan.status === 'active' && plan.patient_id && (
-            <div className="rounded-lg border border-green-200 bg-green-50 p-4">
-              <p className="text-sm text-green-700 font-medium">Plan activo</p>
-              <p className="text-xs text-green-600 mt-1">
+            <div className="rounded-xl border border-[#F97316]/20 bg-[#FFF7ED] p-4">
+              <p className="text-base text-[#EA580C] font-medium">Plan activo</p>
+              <p className="text-sm text-[#F97316] mt-1">
                 Este plan está asignado y activo para un paciente.
               </p>
               <Link href={`/nutritionist/patients/${plan.patient_id}`}>
-                <Button variant="outline" size="sm" className="mt-3 w-full border-green-200 text-green-700">
+                <Button variant="outline" size="sm" className="mt-3 w-full border-[#F97316]/20 text-[#EA580C]">
                   Ver paciente
                 </Button>
               </Link>
@@ -708,9 +715,9 @@ export default function PlanEditorPage() {
 
           {/* Plan notes */}
           {plan.notes && (
-            <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-              <h3 className="mb-2 text-sm font-semibold text-gray-700">Notas</h3>
-              <p className="text-xs text-gray-600 whitespace-pre-wrap">{plan.notes}</p>
+            <div className="rounded-xl border border-gray-200/80 bg-white p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
+              <h3 className="mb-2 text-base font-semibold text-gray-700">Notas</h3>
+              <p className="text-sm text-gray-600 whitespace-pre-wrap">{plan.notes}</p>
             </div>
           )}
         </div>

@@ -92,7 +92,7 @@ function SendButton({
 
   if (sent) {
     return (
-      <span className="text-xs text-green-600 font-medium px-2">Enviado</span>
+      <span className="text-sm text-[#F97316] font-medium px-2">Enviado</span>
     )
   }
 
@@ -158,7 +158,7 @@ export function PatientDocumentsTab({
           variant="outline"
           onClick={handleGenerateAnthro}
           disabled={generatingAnthro}
-          className="text-xs"
+          className="text-sm"
         >
           {generatingAnthro ? (
             <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
@@ -173,7 +173,7 @@ export function PatientDocumentsTab({
             size="sm"
             variant="outline"
             onClick={() => setShowPlanPicker((v) => !v)}
-            className="text-xs"
+            className="text-sm"
             disabled={allPlans.length === 0}
           >
             <Plus className="mr-1.5 h-3.5 w-3.5" />
@@ -185,7 +185,7 @@ export function PatientDocumentsTab({
               {allPlans.map((plan) => (
                 <button
                   key={plan.id}
-                  className="flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-gray-50 text-left"
+                  className="flex w-full items-center gap-2 px-3 py-2 text-base hover:bg-gray-50 text-left"
                   onClick={() => handleGeneratePlanPDF(plan.id)}
                   disabled={generatingPlanId === plan.id}
                 >
@@ -196,7 +196,7 @@ export function PatientDocumentsTab({
                   )}
                   <span className="truncate">{plan.title}</span>
                   {plan.status === 'active' && (
-                    <span className="ml-auto text-xs text-green-600 font-medium">Activo</span>
+                    <span className="ml-auto text-sm text-[#F97316] font-medium">Activo</span>
                   )}
                 </button>
               ))}
@@ -206,7 +206,7 @@ export function PatientDocumentsTab({
       </div>
 
       {!patientEmail && (
-        <p className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+        <p className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
           El paciente no tiene email registrado — no se pueden enviar documentos por email.
         </p>
       )}
@@ -223,18 +223,18 @@ export function PatientDocumentsTab({
           {documents.map((doc) => (
             <div
               key={doc.id}
-              className="flex items-center justify-between rounded-lg border border-gray-100 bg-white p-3 shadow-sm"
+              className="flex items-center justify-between rounded-xl border border-gray-200/60 bg-white p-3"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gray-100">
                   <FileText className="h-4 w-4 text-gray-500" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-gray-900 truncate">{doc.title}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-base font-medium text-gray-900 truncate">{doc.title}</p>
+                  <p className="text-sm text-gray-500">
                     {formatDate(doc.generated_at)}
                     {doc.is_sent_to_patient && (
-                      <span className="ml-1 text-green-600">· Enviado</span>
+                      <span className="ml-1 text-[#F97316]">· Enviado</span>
                     )}
                   </p>
                 </div>

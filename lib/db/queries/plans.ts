@@ -1,5 +1,5 @@
 import { db } from '@/lib/db'
-import { mealPlans, mealSlots, mealItems } from '@/lib/db/schema'
+import { mealPlans, mealSlots, mealItems, exchangeGroups, quantitativeDistributions } from '@/lib/db/schema'
 import { eq, and, sql } from 'drizzle-orm'
 
 export async function getMealPlansByNutritionistId(nutritionistId: string, status?: string) {
@@ -79,4 +79,19 @@ export async function deactivatePreviousActivePlan(patientId: string) {
 
 export async function getMealPlanWithFullDetails(planId: string) {
   return getMealPlanById(planId)
+}
+
+export async function getQuantitativeDistributions(planId: string) {
+  return db
+    .select()
+    .from(quantitativeDistributions)
+    .where(eq(quantitativeDistributions.meal_plan_id, planId))
+    .orderBy(quantitativeDistributions.sort_order)
+}
+
+export async function getAllExchangeGroups() {
+  return db
+    .select()
+    .from(exchangeGroups)
+    .orderBy(exchangeGroups.display_order)
 }

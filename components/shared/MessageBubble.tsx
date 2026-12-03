@@ -25,19 +25,19 @@ export function MessageBubble({
         className={`max-w-[75%] space-y-0.5 ${isOwn ? 'items-end' : 'items-start'} flex flex-col`}
       >
         {senderName && !isOwn && (
-          <span className="ml-1 text-xs font-medium text-gray-500">{senderName}</span>
+          <span className="ml-1 text-sm font-medium text-gray-500">{senderName}</span>
         )}
         <div
-          className={`rounded-2xl px-4 py-2.5 text-sm ${
+          className={`rounded-2xl px-4 py-2.5 text-base ${
             isOwn
-              ? 'rounded-br-sm bg-green-600 text-white'
+              ? 'rounded-br-sm bg-[#F97316] text-white'
               : 'rounded-bl-sm bg-gray-100 text-gray-800'
           }`}
         >
           <p className="whitespace-pre-wrap break-words">{content}</p>
         </div>
         <div
-          className={`flex items-center gap-1 px-1 text-xs text-gray-400 ${
+          className={`flex items-center gap-1 px-1 text-sm text-gray-400 ${
             isOwn ? 'flex-row-reverse' : ''
           }`}
         >
@@ -47,7 +47,7 @@ export function MessageBubble({
           {isOwn && (
             <span>
               {isRead ? (
-                <CheckCheck className="h-3 w-3 text-green-500" />
+                <CheckCheck className="h-3 w-3 text-[#F97316]" />
               ) : (
                 <Check className="h-3 w-3" />
               )}

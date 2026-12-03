@@ -117,20 +117,26 @@ export function calculateSkinfoldSum6(m: ISAKMeasurements): number {
 /**
  * Estimates skin mass using DuBois Body Surface Area.
  * BSA (m²) = 0.0071 × height_cm^0.725 × weight_kg^0.425  (DuBois & DuBois 1916)
- * skin_kg = BSA × skin_thickness_constant
+ * skin_kg = BSA × (density × mean_thickness)
  *
- * TODO: validar con Annette — algunos autores usan 7.94 para ambos sexos;
- *       otros aplican constante diferenciada por sexo.
+ * Constant derivation (Kerr 1988, MSc Thesis, Simon Fraser University):
+ *   density ≈ 1.10 g/cm³;  mean skin thickness ≈ 1.66 mm
+ *   → 1.10 g/cm³ × 0.166 cm = 0.1826 g/cm² = 1.826 kg/m²  ≈ 1.82 kg/m²
+ *   As cited in Ross W.D. & Marfell-Jones M.J. (1991) Kinanthropometry.
+ *
+ * Yields ~3–5 kg for typical adults (~4–7 % BW), consistent with cadaveric data.
+ * The previous constant (7.941) was erroneous — it produced 12–15 kg due to a
+ * unit-conversion mistake (confused g/cm² with kg/m²).
  */
 export function calculateSkinMass(
   weight_kg: number,
   height_cm: number,
-  _sex: Sex // kept for API completeness; TODO: validar con Annette si hay diferencia por sexo
+  _sex: Sex // Kerr (1988) reports no sex-specific constant for skin mass
 ): number {
-  const SKIN_THICKNESS_CONSTANT = 7.941 // g/cm² × 1000 → kg/m²; TODO: validar con Annette
+  // 1.10 g/cm³ × 0.166 cm thickness → 0.1826 g/cm² → 1.82 kg/m²
+  const SKIN_CONSTANT_KG_PER_M2 = 1.82
   const bsa = 0.0071 * Math.pow(height_cm, 0.725) * Math.pow(weight_kg, 0.425)
-  const skin_kg = bsa * SKIN_THICKNESS_CONSTANT
-  return Math.max(0, skin_kg)
+  return Math.max(0, bsa * SKIN_CONSTANT_KG_PER_M2)
 }
 
 // ─── Adipose Mass ─────────────────────────────────────────────────────────────

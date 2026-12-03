@@ -3,7 +3,7 @@ import { getPatientById } from '@/lib/db/queries/patient'
 import { getMeasurementsByPatientIdWithISAK } from '@/lib/actions/measurements'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Activity, BarChart2 } from 'lucide-react'
+import { ArrowLeft, Activity, BarChart2, Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/shared/PageHeader'
@@ -36,8 +36,8 @@ function deltaColor(
   const diff = parseFloat(val) - parseFloat(first)
   if (isNaN(diff)) return 'text-gray-500'
   // Adipose going down = good (green); muscle going up = good (green)
-  if (metric === 'adipose') return diff <= 0 ? 'text-green-600' : 'text-red-500'
-  if (metric === 'muscle') return diff >= 0 ? 'text-green-600' : 'text-red-500'
+  if (metric === 'adipose') return diff <= 0 ? 'text-[#F97316]' : 'text-red-500'
+  if (metric === 'muscle') return diff >= 0 ? 'text-[#F97316]' : 'text-red-500'
   return diff === 0 ? 'text-gray-500' : 'text-blue-600'
 }
 
@@ -121,6 +121,12 @@ export default async function PatientAnthropometryPage({
           title={`Antropometría ISAK — ${patientName}`}
           description="Evaluación completa de composición corporal"
         />
+        <a href={`/api/export/patient/${id}/anthropometry`} className="ml-auto">
+          <Button variant="outline" size="sm">
+            <Download className="mr-1 h-4 w-4" />
+            Descargar reporte
+          </Button>
+        </a>
       </div>
 
       <Tabs defaultValue="nueva">
@@ -150,26 +156,26 @@ export default async function PatientAnthropometryPage({
           ) : (
             <>
               {/* Comparative table */}
-              <div className="rounded-lg border border-gray-200 bg-white shadow-sm overflow-hidden">
+              <div className="rounded-xl border border-gray-200/80 bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] overflow-hidden">
                 <div className="px-5 py-4 border-b border-gray-100">
                   <h3 className="font-semibold text-gray-900">Tabla comparativa (últimas 5 mediciones)</h3>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full text-base">
                     <thead>
                       <tr className="border-b border-gray-100 bg-gray-50">
-                        <th className="py-2 px-4 text-left text-xs font-medium text-gray-500 min-w-[180px]">
+                        <th className="py-2 px-4 text-left text-sm font-medium text-gray-500 min-w-[180px]">
                           Métrica
                         </th>
                         {recentMeasurements.map((m) => (
                           <th
                             key={m.id}
-                            className="py-2 px-3 text-right text-xs font-medium text-gray-500 min-w-[90px]"
+                            className="py-2 px-3 text-right text-sm font-medium text-gray-500 min-w-[90px]"
                           >
                             {formatDate(m.measured_at)}
                           </th>
                         ))}
-                        <th className="py-2 px-3 text-right text-xs font-medium text-gray-500 min-w-[70px]">
+                        <th className="py-2 px-3 text-right text-sm font-medium text-gray-500 min-w-[70px]">
                           Delta (Δ)
                         </th>
                       </tr>
@@ -204,12 +210,12 @@ export default async function PatientAnthropometryPage({
 
               {/* ARGOREF comparison */}
               {latestM && (
-                <div className="rounded-lg border border-gray-200 bg-white shadow-sm overflow-hidden">
+                <div className="rounded-xl border border-gray-200/80 bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] overflow-hidden">
                   <div className="px-5 py-4 border-b border-gray-100">
                     <h3 className="font-semibold text-gray-900">
                       Posición vs ARGOREF (última medición — {formatDate(latestM.measured_at)})
                     </h3>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-sm text-gray-400 mt-0.5">
                       Referencia poblacional argentina (ARGOREF)
                     </p>
                   </div>
@@ -223,28 +229,28 @@ export default async function PatientAnthropometryPage({
 
                       return (
                         <div key={mass.key} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-3">
-                          <span className="text-sm font-medium text-gray-700 min-w-[160px]">
+                          <span className="text-base font-medium text-gray-700 min-w-[160px]">
                             {mass.label}
                           </span>
-                          <div className="flex items-center gap-6 text-sm text-gray-600">
+                          <div className="flex items-center gap-6 text-base text-gray-600">
                             <span>
-                              <span className="text-gray-400 text-xs">kg: </span>
+                              <span className="text-gray-400 text-sm">kg: </span>
                               <span className="font-medium">{fmt(kg)}</span>
                             </span>
                             <span>
-                              <span className="text-gray-400 text-xs">%: </span>
+                              <span className="text-gray-400 text-sm">%: </span>
                               <span className="font-medium">{fmt(pct)}</span>
                             </span>
                             {zScore !== null && (
                               <span>
-                                <span className="text-gray-400 text-xs">z: </span>
+                                <span className="text-gray-400 text-sm">z: </span>
                                 <span className="font-medium">{zScore.toFixed(2)}</span>
                               </span>
                             )}
                             <span
-                              className={`text-xs px-2 py-0.5 rounded-full ${
+                              className={`text-sm px-2 py-0.5 rounded-full ${
                                 band.includes('25-75')
-                                  ? 'bg-green-100 text-green-700'
+                                  ? 'bg-[#FED7AA]/60 text-[#EA580C]'
                                   : band.includes('debajo')
                                   ? 'bg-blue-100 text-blue-700'
                                   : band.includes('encima')

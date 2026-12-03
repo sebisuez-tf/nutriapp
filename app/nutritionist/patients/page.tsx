@@ -5,7 +5,8 @@ import { EmptyState } from '@/components/shared/EmptyState'
 import { PatientCard } from '@/components/nutritionist/PatientCard'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { UserPlus, Users } from 'lucide-react'
+import { UserPlus, Users, Download, FileSpreadsheet } from 'lucide-react'
+import { CleanupDuplicatesButton } from '@/components/nutritionist/CleanupDuplicatesButton'
 
 export default async function NutritionistPatientsPage({
   searchParams,
@@ -40,12 +41,27 @@ export default async function NutritionistPatientsPage({
         title="Pacientes"
         description={`${counts.active} activos · ${counts.inactive} inactivos`}
         action={
-          <Link href="/nutritionist/patients/new">
-            <Button className="bg-green-600 hover:bg-green-700 text-white">
-              <UserPlus className="mr-1.5 h-4 w-4" />
-              Nuevo paciente
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <CleanupDuplicatesButton />
+            <a href="/api/export/patients/excel">
+              <Button variant="ghost" size="sm">
+                <FileSpreadsheet className="mr-1.5 h-4 w-4" />
+                Excel
+              </Button>
+            </a>
+            <a href="/api/export/patients/pdf">
+              <Button variant="outline" size="sm">
+                <Download className="mr-1.5 h-4 w-4" />
+                PDF
+              </Button>
+            </a>
+            <Link href="/nutritionist/patients/new">
+              <Button className="bg-[#F97316] hover:bg-[#EA580C] text-white" size="sm">
+                <UserPlus className="mr-1.5 h-4 w-4" />
+                Nuevo paciente
+              </Button>
+            </Link>
+          </div>
         }
       />
 
@@ -56,7 +72,7 @@ export default async function NutritionistPatientsPage({
             name="search"
             defaultValue={search}
             placeholder="Buscar por nombre o email..."
-            className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-[#F97316]"
           />
           <div className="flex gap-1">
             {[
@@ -68,9 +84,9 @@ export default async function NutritionistPatientsPage({
               <Link
                 key={f.value}
                 href={`/nutritionist/patients?filter=${f.value}${search ? `&search=${search}` : ''}`}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-lg px-3 py-2 text-base font-medium transition-colors ${
                   filter === f.value
-                    ? 'bg-green-600 text-white'
+                    ? 'bg-[#F97316] text-white'
                     : 'border border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
                 }`}
               >

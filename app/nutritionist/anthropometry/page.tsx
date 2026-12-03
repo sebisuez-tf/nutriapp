@@ -44,20 +44,20 @@ export default async function AnthropometryPage() {
           action={{ label: 'Nuevo paciente', href: '/nutritionist/patients/new' }}
         />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
           <div className="border-b border-gray-100 px-5 py-4">
-            <p className="text-sm text-gray-500">
+            <p className="text-base text-gray-500">
               {patients.length} paciente{patients.length !== 1 ? 's' : ''} activos ·
               seleccioná uno para ver o cargar una evaluación
             </p>
           </div>
-          <table className="w-full text-sm">
+          <table className="w-full text-base">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-5 py-3 text-left text-xs font-medium text-gray-500">Paciente</th>
-                <th className="px-5 py-3 text-left text-xs font-medium text-gray-500">Sexo / Edad</th>
-                <th className="px-5 py-3 text-left text-xs font-medium text-gray-500">Última medición</th>
-                <th className="px-5 py-3 text-right text-xs font-medium text-gray-500 w-40">Acción</th>
+                <th className="px-5 py-3 text-left text-sm font-medium text-gray-500">Paciente</th>
+                <th className="px-5 py-3 text-left text-sm font-medium text-gray-500">Sexo / Edad</th>
+                <th className="px-5 py-3 text-left text-sm font-medium text-gray-500">Última medición</th>
+                <th className="px-5 py-3 text-right text-sm font-medium text-gray-500 w-40">Acción</th>
               </tr>
             </thead>
             <tbody>
@@ -72,7 +72,7 @@ export default async function AnthropometryPage() {
                     <td className="px-5 py-3">
                       <Link
                         href={`/nutritionist/patients/${p.id}`}
-                        className="font-medium text-gray-900 hover:text-green-700"
+                        className="font-medium text-gray-900 hover:text-[#F97316]"
                       >
                         {p.first_name} {p.last_name}
                       </Link>
@@ -93,7 +93,7 @@ export default async function AnthropometryPage() {
                           <Badge
                             className={
                               isRecent
-                                ? 'bg-green-100 text-green-700'
+                                ? 'bg-[#FED7AA]/60 text-[#EA580C]'
                                 : isStale
                                 ? 'bg-red-100 text-red-700'
                                 : 'bg-yellow-100 text-yellow-700'
@@ -110,14 +110,14 @@ export default async function AnthropometryPage() {
                       <div className="flex items-center justify-end gap-2">
                         {last && (
                           <Link href={`/nutritionist/patients/${p.id}?tab=measurements`}>
-                            <Button variant="ghost" size="sm" className="text-xs">
+                            <Button variant="ghost" size="sm" className="text-sm">
                               <TrendingUp className="mr-1 h-3 w-3" />
                               Evolución
                             </Button>
                           </Link>
                         )}
                         <Link href={`/nutritionist/patients/${p.id}?tab=measurements`}>
-                          <Button size="sm" variant="outline" className="text-xs">
+                          <Button size="sm" variant="outline" className="text-sm">
                             <Plus className="mr-1 h-3 w-3" />
                             Medir
                           </Button>

@@ -87,7 +87,7 @@ export function ExchangeSearchWrapper({ groups }: ExchangeSearchWrapperProps) {
           )}
         </div>
         {matchingFoodsCount !== null && (
-          <p className="text-sm text-gray-500">
+          <p className="text-base text-gray-500">
             <span className="font-semibold text-gray-700">{matchingFoodsCount}</span>{' '}
             {matchingFoodsCount === 1 ? 'alimento encontrado' : 'alimentos encontrados'}
           </p>
@@ -97,7 +97,7 @@ export function ExchangeSearchWrapper({ groups }: ExchangeSearchWrapperProps) {
       {/* Tabs */}
       {visibleGroups.length === 0 ? (
         <div className="rounded-lg border-2 border-dashed border-gray-200 py-12 text-center">
-          <p className="text-sm text-gray-400">Sin resultados para &ldquo;{searchQuery}&rdquo;</p>
+          <p className="text-base text-gray-400">Sin resultados para &ldquo;{searchQuery}&rdquo;</p>
           <Button
             variant="ghost"
             size="sm"
@@ -115,9 +115,9 @@ export function ExchangeSearchWrapper({ groups }: ExchangeSearchWrapperProps) {
                 <TabsTrigger
                   key={group.id}
                   value={group.id}
-                  className="whitespace-nowrap text-xs sm:text-sm px-3 py-1.5 data-[state=active]:bg-white data-[state=active]:text-green-700 data-[state=active]:font-semibold data-[state=active]:shadow-sm"
+                  className="whitespace-nowrap text-sm sm:text-sm px-3 py-1.5 data-[state=active]:bg-white data-[state=active]:text-green-700 data-[state=active]:font-semibold data-[state=active]:shadow-sm"
                 >
-                  <span className="font-mono text-xs text-gray-400 mr-1">{group.code}</span>
+                  <span className="font-mono text-sm text-gray-400 mr-1">{group.code}</span>
                   {group.name}
                 </TabsTrigger>
               ))}

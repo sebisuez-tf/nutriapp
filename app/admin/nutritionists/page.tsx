@@ -45,12 +45,12 @@ export default async function AdminNutritionistsPage({
             name="search"
             defaultValue={search}
             placeholder="Buscar por nombre, email..."
-            className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-green-500"
           />
           <select
             name="plan"
             defaultValue={planFilter}
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-green-500"
           >
             <option value="">Todos los planes</option>
             {Object.entries(PLANS).map(([key, plan]) => (
@@ -73,25 +73,25 @@ export default async function AdminNutritionistsPage({
         />
       ) : (
         <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-          <table className="w-full text-sm">
+          <table className="w-full text-base">
             <thead>
               <tr className="border-b border-gray-100 bg-gray-50">
-                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider text-gray-500">
                   Nombre / Email
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider text-gray-500">
                   Negocio
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider text-gray-500">
                   Plan
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider text-gray-500">
                   Pacientes
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider text-gray-500">
                   Estado
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider text-gray-500">
                   Registro
                 </th>
                 <th className="px-4 py-3" />
@@ -102,7 +102,7 @@ export default async function AdminNutritionistsPage({
                 <tr key={n.id} className="border-b border-gray-50 hover:bg-gray-50">
                   <td className="px-4 py-3">
                     <p className="font-medium text-gray-900">{n.full_name ?? '—'}</p>
-                    <p className="text-xs text-gray-500">{n.email}</p>
+                    <p className="text-sm text-gray-500">{n.email}</p>
                   </td>
                   <td className="px-4 py-3 text-gray-700">{n.business_name || '—'}</td>
                   <td className="px-4 py-3">
@@ -115,7 +115,7 @@ export default async function AdminNutritionistsPage({
                   </td>
                   <td className="px-4 py-3">
                     <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                      className={`rounded-full px-2 py-0.5 text-sm font-medium ${
                         n.is_active
                           ? 'bg-green-100 text-green-700'
                           : 'bg-red-100 text-red-700'
@@ -124,7 +124,7 @@ export default async function AdminNutritionistsPage({
                       {n.is_active ? 'Activo' : 'Suspendido'}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-gray-500">
+                  <td className="px-4 py-3 text-sm text-gray-500">
                     {formatDate(n.created_at)}
                   </td>
                   <td className="px-4 py-3">

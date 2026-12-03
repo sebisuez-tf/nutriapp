@@ -54,6 +54,7 @@ export function PatientForm({
   const formValues = watch()
 
   async function onSubmit(data: CreatePatientInput) {
+    if (isSubmitting) return  // Guard against concurrent calls
     setIsSubmitting(true)
     try {
       const fd = new FormData()
@@ -72,6 +73,7 @@ export function PatientForm({
 
       if (result.success) {
         toast.success(mode === 'create' ? 'Paciente creado' : 'Paciente actualizado')
+        // Keep isSubmitting=true so the button stays disabled during navigation
         if (mode === 'create' && result.data) {
           router.push(`/nutritionist/patients/${result.data}`)
         } else {
@@ -79,10 +81,10 @@ export function PatientForm({
         }
       } else {
         toast.error(result.error)
+        setIsSubmitting(false)
       }
     } catch (e) {
       toast.error('Error inesperado')
-    } finally {
       setIsSubmitting(false)
     }
   }
@@ -94,11 +96,11 @@ export function PatientForm({
         {STEPS.map((s, i) => (
           <div key={s.id} className="flex items-center gap-2">
             <div
-              className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors ${
+              className={`flex h-8 w-8 items-center justify-center rounded-full text-base font-medium transition-colors ${
                 s.id < step
-                  ? 'bg-green-600 text-white'
+                  ? 'bg-[#F97316] text-white'
                   : s.id === step
-                  ? 'bg-green-600 text-white ring-4 ring-green-100'
+                  ? 'bg-[#F97316] text-white ring-4 ring-[#FED7AA]/60'
                   : 'bg-gray-200 text-gray-500'
               }`}
             >
@@ -106,7 +108,7 @@ export function PatientForm({
             </div>
             {i < STEPS.length - 1 && (
               <div
-                className={`h-0.5 w-8 ${s.id < step ? 'bg-green-600' : 'bg-gray-200'}`}
+                className={`h-0.5 w-8 ${s.id < step ? 'bg-[#F97316]' : 'bg-gray-200'}`}
               />
             )}
           </div>
@@ -114,7 +116,7 @@ export function PatientForm({
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-gray-200/80 bg-white p-6 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
           <h2 className="mb-4 text-lg font-semibold text-gray-900">
             {STEPS[step - 1].title}
           </h2>
@@ -132,7 +134,7 @@ export function PatientForm({
                     placeholder="María"
                   />
                   {errors.first_name && (
-                    <p className="mt-1 text-xs text-red-500">{errors.first_name.message}</p>
+                    <p className="mt-1 text-sm text-red-500">{errors.first_name.message}</p>
                   )}
                 </div>
                 <div>
@@ -144,7 +146,7 @@ export function PatientForm({
                     placeholder="García"
                   />
                   {errors.last_name && (
-                    <p className="mt-1 text-xs text-red-500">{errors.last_name.message}</p>
+                    <p className="mt-1 text-sm text-red-500">{errors.last_name.message}</p>
                   )}
                 </div>
               </div>
@@ -245,8 +247,8 @@ export function PatientForm({
           {/* Step 4: Confirmation */}
           {step === 4 && (
             <div className="space-y-3">
-              <p className="text-sm text-gray-500">Revisar datos antes de confirmar:</p>
-              <div className="rounded-lg bg-gray-50 p-4 space-y-2 text-sm">
+              <p className="text-base text-gray-500">Revisar datos antes de confirmar:</p>
+              <div className="rounded-lg bg-gray-50 p-4 space-y-2 text-base">
                 <div className="flex justify-between">
                   <span className="text-gray-500">Nombre</span>
                   <span className="font-medium">
@@ -294,7 +296,7 @@ export function PatientForm({
             <Button
               type="button"
               onClick={() => setStep((s) => s + 1)}
-              className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+              className="flex-1"
             >
               Siguiente
               <ChevronRight className="ml-1 h-4 w-4" />
@@ -302,7 +304,7 @@ export function PatientForm({
           ) : (
             <Button
               type="submit"
-              className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+              className="flex-1"
               disabled={isSubmitting}
             >
               {isSubmitting

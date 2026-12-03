@@ -34,7 +34,7 @@ function DeltaCell({ first, latest, lowerIsBetter = false }: { first: number | n
   return (
     <td
       className={cn(
-        'px-4 py-2 text-center text-sm font-medium',
+        'px-4 py-2 text-center text-base font-medium',
         neutral ? 'text-gray-500' : improved ? 'text-green-600' : 'text-red-500'
       )}
     >
@@ -54,19 +54,19 @@ export function CompositionComparisonTable({ first, latest }: CompositionCompari
 
   return (
     <div className="overflow-x-auto rounded-lg border border-gray-200">
-      <table className="w-full text-sm">
+      <table className="w-full text-base">
         <thead>
           <tr className="border-b border-gray-100 bg-gray-50">
-            <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+            <th className="px-4 py-3 text-left text-sm font-medium uppercase tracking-wider text-gray-500">
               Indicador
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium uppercase tracking-wider text-gray-500">
+            <th className="px-4 py-3 text-center text-sm font-medium uppercase tracking-wider text-gray-500">
               Inicial ({formatDate(first.measured_at)})
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium uppercase tracking-wider text-gray-500">
+            <th className="px-4 py-3 text-center text-sm font-medium uppercase tracking-wider text-gray-500">
               Último ({formatDate(latest.measured_at)})
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium uppercase tracking-wider text-gray-500">
+            <th className="px-4 py-3 text-center text-sm font-medium uppercase tracking-wider text-gray-500">
               Cambio
             </th>
           </tr>

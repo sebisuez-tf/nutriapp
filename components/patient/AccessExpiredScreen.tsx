@@ -33,7 +33,7 @@ export function AccessExpiredScreen({
 
         {/* Contact Block */}
         <div className="mb-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <p className="mb-3 text-sm font-medium text-gray-700">
+          <p className="mb-3 text-base font-medium text-gray-700">
             Contactá a tu nutricionista para renovar tu acceso:
           </p>
           <p className="mb-4 font-semibold text-gray-900">{nutritionistName}</p>
@@ -42,7 +42,7 @@ export function AccessExpiredScreen({
             {contactEmail && (
               <a
                 href={`mailto:${contactEmail}`}
-                className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-base font-medium text-white transition-opacity hover:opacity-90"
                 style={{ backgroundColor: branding.primary_color }}
               >
                 <Mail className="h-4 w-4" />
@@ -52,21 +52,21 @@ export function AccessExpiredScreen({
             {contactPhone && (
               <a
                 href={`tel:${contactPhone}`}
-                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-base font-medium text-gray-700 transition-colors hover:bg-gray-50"
               >
                 <Phone className="h-4 w-4" />
                 <span>{contactPhone}</span>
               </a>
             )}
             {!contactEmail && !contactPhone && (
-              <p className="text-sm text-gray-500">
+              <p className="text-base text-gray-500">
                 No hay datos de contacto disponibles
               </p>
             )}
           </div>
         </div>
 
-        <p className="text-xs text-gray-400">
+        <p className="text-sm text-gray-400">
           Si creés que esto es un error, por favor escribile a tu nutricionista.
         </p>
       </div>

@@ -2,7 +2,7 @@
 
 import { db } from '@/lib/db'
 import { patients, clinicalRecords, auditLogs } from '@/lib/db/schema'
-import { eq, and } from 'drizzle-orm'
+import { eq, and, isNotNull, sql } from 'drizzle-orm'
 import {
   createPatientSchema,
   updatePatientSchema,
@@ -40,6 +40,27 @@ export async function createPatientAction(formData: FormData): Promise<ActionRes
   }
 
   try {
+    // Duplicate check: same email + same nutritionist
+    if (parsed.data.email) {
+      const existing = await db
+        .select({ id: patients.id })
+        .from(patients)
+        .where(
+          and(
+            eq(patients.nutritionist_id, nutritionistId),
+            eq(patients.email, parsed.data.email)
+          )
+        )
+        .limit(1)
+
+      if (existing[0]) {
+        return {
+          success: false,
+          error: 'Ya existe un paciente con ese email en tu cuenta. Revisá tu lista de pacientes.',
+        }
+      }
+    }
+
     const [newPatient] = await db
       .insert(patients)
       .values({
@@ -349,5 +370,78 @@ export async function saveClinicalRecordAction(
   } catch (err) {
     console.error('saveClinicalRecordAction error:', err)
     return { success: false, error: 'Error guardando historia clínica' }
+  }
+}
+
+// ─── Cleanup duplicate patients ───────────────────────────────────────────────
+// Keeps the most recent patient record for each (nutritionist_id, email) pair
+// and deletes all older duplicates. Only operates on patients with a non-null email.
+
+export async function cleanupDuplicatePatientsAction(): Promise<ActionResult<{ deleted: number }>> {
+  const current = await requireRole(['nutritionist', 'super_admin'])
+  const nutritionistId = current.nutritionist?.id
+
+  if (!nutritionistId) {
+    return { success: false, error: 'Nutricionista no encontrado' }
+  }
+
+  try {
+    // Find all patients with email for this nutritionist, ordered newest first
+    const allPatients = await db
+      .select({ id: patients.id, email: patients.email, created_at: patients.created_at })
+      .from(patients)
+      .where(
+        and(
+          eq(patients.nutritionist_id, nutritionistId),
+          isNotNull(patients.email)
+        )
+      )
+      .orderBy(patients.created_at)
+
+    // Group by email and find duplicates (keep the last/most-recent per email)
+    const seenEmails = new Map<string, string>() // email -> most recent id
+    const toDelete: string[] = []
+
+    // Sort by created_at descending to keep most recent
+    const sorted = [...allPatients].sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    )
+
+    for (const p of sorted) {
+      const email = p.email!.toLowerCase().trim()
+      if (seenEmails.has(email)) {
+        toDelete.push(p.id)
+      } else {
+        seenEmails.set(email, p.id)
+      }
+    }
+
+    if (toDelete.length === 0) {
+      return { success: true, data: { deleted: 0 } }
+    }
+
+    for (const id of toDelete) {
+      await db.delete(patients).where(
+        and(
+          eq(patients.id, id),
+          eq(patients.nutritionist_id, nutritionistId)
+        )
+      )
+    }
+
+    await db.insert(auditLogs).values({
+      actor_id: current.profile.id,
+      nutritionist_id: nutritionistId,
+      action: 'CLEANUP_DUPLICATES',
+      entity_type: 'patient',
+      entity_id: nutritionistId,
+      new_values: { deleted_count: toDelete.length, deleted_ids: toDelete },
+    })
+
+    revalidatePath('/nutritionist/patients')
+    return { success: true, data: { deleted: toDelete.length } }
+  } catch (err) {
+    console.error('cleanupDuplicatePatientsAction error:', err)
+    return { success: false, error: 'Error limpiando duplicados' }
   }
 }

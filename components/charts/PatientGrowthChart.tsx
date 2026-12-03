@@ -21,8 +21,8 @@ function CustomTooltip({ active, payload, label }: TooltipContentProps<any, any>
 
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-sm">
-      <p className="mb-1 text-xs text-gray-500">{label}</p>
-      <p className="text-sm font-semibold text-gray-900">
+      <p className="mb-1 text-sm text-gray-500">{label}</p>
+      <p className="text-base font-semibold text-gray-900">
         {payload[0]?.value} pacientes
       </p>
     </div>
@@ -32,7 +32,7 @@ function CustomTooltip({ active, payload, label }: TooltipContentProps<any, any>
 export function PatientGrowthChart({ data }: PatientGrowthChartProps) {
   if (!data.length) {
     return (
-      <div className="flex h-48 items-center justify-center text-sm text-gray-400">
+      <div className="flex h-48 items-center justify-center text-base text-gray-400">
         Sin datos
       </div>
     )

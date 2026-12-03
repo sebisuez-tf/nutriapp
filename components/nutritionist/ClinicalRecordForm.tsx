@@ -85,7 +85,7 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {/* Antecedentes */}
-      <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
         <h3 className="mb-4 font-semibold text-gray-900">Antecedentes</h3>
         <div className="space-y-4">
           <div>
@@ -118,7 +118,7 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
               value={pathologiesStr}
               onChange={(e) => setPathologiesStr(e.target.value)}
             />
-            <p className="mt-0.5 text-xs text-gray-400">Separar con comas</p>
+            <p className="mt-0.5 text-sm text-gray-400">Separar con comas</p>
           </div>
           <div>
             <Label>Alergias alimentarias</Label>
@@ -128,7 +128,7 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
               value={allergiesStr}
               onChange={(e) => setAllergiesStr(e.target.value)}
             />
-            <p className="mt-0.5 text-xs text-gray-400">Separar con comas</p>
+            <p className="mt-0.5 text-sm text-gray-400">Separar con comas</p>
           </div>
           <div>
             <Label>Intolerancias</Label>
@@ -138,13 +138,13 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
               value={intolerancesStr}
               onChange={(e) => setIntolerancesStr(e.target.value)}
             />
-            <p className="mt-0.5 text-xs text-gray-400">Separar con comas</p>
+            <p className="mt-0.5 text-sm text-gray-400">Separar con comas</p>
           </div>
         </div>
       </div>
 
       {/* Hábitos */}
-      <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
         <h3 className="mb-4 font-semibold text-gray-900">Hábitos Alimentarios</h3>
         <div className="space-y-4">
           <div>
@@ -216,7 +216,7 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
       </div>
 
       {/* Estilo de vida */}
-      <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
         <h3 className="mb-4 font-semibold text-gray-900">Estilo de Vida</h3>
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
@@ -271,7 +271,7 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
       </div>
 
       {/* Objetivos */}
-      <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
         <h3 className="mb-4 font-semibold text-gray-900">Objetivos</h3>
         <div className="space-y-4">
           <div>
@@ -290,7 +290,7 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
               value={secondaryObjectivesStr}
               onChange={(e) => setSecondaryObjectivesStr(e.target.value)}
             />
-            <p className="mt-0.5 text-xs text-gray-400">Separar con comas</p>
+            <p className="mt-0.5 text-sm text-gray-400">Separar con comas</p>
           </div>
           <div>
             <Label>Historial deportivo</Label>
@@ -331,7 +331,7 @@ export function ClinicalRecordForm({ patientId, existingRecord }: ClinicalRecord
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-green-600 hover:bg-green-700 text-white"
+        className="w-full"
       >
         {isSubmitting ? 'Guardando...' : 'Guardar Historia Clínica'}
       </Button>

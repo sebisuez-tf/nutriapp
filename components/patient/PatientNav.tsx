@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { LayoutDashboard, UtensilsCrossed, TrendingUp, Menu, X, LogOut } from 'lucide-react'
+import { LayoutDashboard, UtensilsCrossed, TrendingUp, ChefHat, Menu, X, LogOut } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { logoutAction } from '@/lib/actions/auth'
 import type { NutritionistBranding } from '@/types'
@@ -17,6 +17,7 @@ interface PatientNavProps {
 const navItems = [
   { href: '/patient/dashboard', label: 'Inicio', icon: LayoutDashboard },
   { href: '/patient/plan', label: 'Mi Plan', icon: UtensilsCrossed },
+  { href: '/patient/recipes', label: 'Recetas', icon: ChefHat },
   { href: '/patient/reports', label: 'Mi Evolución', icon: TrendingUp },
 ]
 
@@ -41,13 +42,13 @@ export function PatientNav({ patientName, branding }: PatientNavProps) {
             </div>
           ) : (
             <div
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white"
               style={{ backgroundColor: branding.primary_color }}
             >
               {branding.business_name.charAt(0)}
             </div>
           )}
-          <span className="hidden text-sm font-semibold text-gray-900 sm:block">
+          <span className="hidden text-base font-semibold text-gray-900 sm:block">
             {branding.business_name}
           </span>
         </div>
@@ -62,7 +63,7 @@ export function PatientNav({ patientName, branding }: PatientNavProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+                  'flex items-center gap-2 rounded-lg px-3 py-1.5 text-base font-medium transition-colors',
                   isActive ? 'text-white' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                 )}
                 style={isActive ? { backgroundColor: branding.primary_color } : undefined}
@@ -76,7 +77,7 @@ export function PatientNav({ patientName, branding }: PatientNavProps) {
 
         {/* Right: Patient name + mobile menu */}
         <div className="flex items-center gap-2">
-          <span className="hidden text-sm text-gray-600 sm:block">
+          <span className="hidden text-base text-gray-600 sm:block">
             Hola, {patientName.split(' ')[0]}
           </span>
           <form action={logoutAction} className="hidden sm:block">
@@ -99,7 +100,7 @@ export function PatientNav({ patientName, branding }: PatientNavProps) {
       {/* Mobile Menu */}
       {menuOpen && (
         <div className="border-t border-gray-100 bg-white px-4 py-3 sm:hidden">
-          <p className="mb-2 text-xs text-gray-500">Hola, {patientName}</p>
+          <p className="mb-2 text-sm text-gray-500">Hola, {patientName}</p>
           <nav className="space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon
@@ -110,7 +111,7 @@ export function PatientNav({ patientName, branding }: PatientNavProps) {
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   className={cn(
-                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium',
+                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium',
                     isActive ? 'text-white' : 'text-gray-700 hover:bg-gray-50'
                   )}
                   style={isActive ? { backgroundColor: branding.primary_color } : undefined}
@@ -124,7 +125,7 @@ export function PatientNav({ patientName, branding }: PatientNavProps) {
           <form action={logoutAction} className="mt-2 border-t border-gray-100 pt-2">
             <button
               type="submit"
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium text-gray-700"
             >
               <LogOut className="h-4 w-4" />
               Cerrar sesión

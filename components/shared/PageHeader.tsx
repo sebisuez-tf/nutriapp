@@ -13,7 +13,7 @@ export function PageHeader({ title, description, action, className }: PageHeader
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">{title}</h1>
         {description && (
-          <p className="mt-1 text-sm text-gray-500">{description}</p>
+          <p className="mt-1 text-base text-gray-500">{description}</p>
         )}
       </div>
       {action && <div className="mt-2 sm:mt-0">{action}</div>}

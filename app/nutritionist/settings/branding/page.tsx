@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { BackButton } from '@/components/shared/BackButton'
 import { BrandingPreview } from '@/components/nutritionist/BrandingPreview'
 import { updateBrandingAction, uploadLogoAction } from '@/lib/actions/branding'
 import { toast } from 'sonner'
@@ -23,9 +24,9 @@ export default function BrandingPage() {
   const [form, setForm] = useState({
     business_name: '',
     bio: '',
-    primary_color: '#16a34a',
-    secondary_color: '#15803d',
-    accent_color: '#dcfce7',
+    primary_color: '#F97316',
+    secondary_color: '#EA580C',
+    accent_color: '#FED7AA',
     contact_email: '',
     contact_phone: '',
     website_url: '',
@@ -42,11 +43,11 @@ export default function BrandingPage() {
         if (data) {
           setForm((prev) => ({
             ...prev,
-            business_name: data.business_name ?? '',
+            business_name: data.business_name || data.profile_full_name || '',
             bio: data.bio ?? '',
-            primary_color: data.primary_color ?? '#16a34a',
-            secondary_color: data.secondary_color ?? '#15803d',
-            accent_color: data.accent_color ?? '#dcfce7',
+            primary_color: data.primary_color ?? '#F97316',
+            secondary_color: data.secondary_color ?? '#EA580C',
+            accent_color: data.accent_color ?? '#FED7AA',
             contact_email: data.contact_email ?? '',
             contact_phone: data.contact_phone ?? '',
             website_url: data.website_url ?? '',
@@ -105,16 +106,19 @@ export default function BrandingPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Branding"
-        description="Personalizá la apariencia de tu app para pacientes"
-      />
+      <div className="flex items-center gap-3">
+        <BackButton href="/nutritionist/dashboard" label="Dashboard" />
+        <PageHeader
+          title="Branding"
+          description="Personalizá la apariencia de tu app para pacientes"
+        />
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Business info */}
-          <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm space-y-4">
+          <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] space-y-4">
             <h3 className="font-semibold text-gray-900">Información del consultorio</h3>
 
             <div>
@@ -147,7 +151,7 @@ export default function BrandingPage() {
                 {logoUrl && (
                   <img src={logoUrl} alt="Logo" className="h-12 w-12 rounded object-cover border border-gray-200" />
                 )}
-                <label className="cursor-pointer rounded-lg border-2 border-dashed border-gray-200 px-4 py-2 text-sm text-gray-500 hover:border-green-300 hover:text-green-600 transition-colors">
+                <label className="cursor-pointer rounded-lg border-2 border-dashed border-gray-200 px-4 py-2 text-base text-gray-500 hover:border-[#F97316]/30 hover:text-[#F97316] transition-colors">
                   {uploadingLogo ? 'Subiendo...' : 'Subir logo (JPG/PNG, máx. 2MB)'}
                   <input
                     type="file"
@@ -161,7 +165,7 @@ export default function BrandingPage() {
           </div>
 
           {/* Colors */}
-          <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm space-y-4">
+          <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] space-y-4">
             <h3 className="font-semibold text-gray-900">Colores</h3>
             <div className="grid grid-cols-3 gap-4">
               {[
@@ -182,7 +186,7 @@ export default function BrandingPage() {
                       value={form[key as keyof typeof form]}
                       onChange={(e) => update(key, e.target.value)}
                       pattern="^#[0-9A-Fa-f]{6}$"
-                      className="font-mono text-sm"
+                      className="font-mono text-base"
                     />
                   </div>
                 </div>
@@ -191,7 +195,7 @@ export default function BrandingPage() {
           </div>
 
           {/* Contact */}
-          <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm space-y-4">
+          <div className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.04)] space-y-4">
             <h3 className="font-semibold text-gray-900">Contacto y redes</h3>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -265,7 +269,7 @@ export default function BrandingPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-green-600 hover:bg-green-700 text-white"
+            className="w-full"
           >
             {isSubmitting ? 'Guardando...' : 'Guardar cambios'}
           </Button>
@@ -273,7 +277,7 @@ export default function BrandingPage() {
 
         {/* Live preview */}
         <div className="lg:sticky lg:top-6">
-          <h3 className="mb-3 text-sm font-semibold text-gray-700">Vista previa</h3>
+          <h3 className="mb-3 text-base font-semibold text-gray-700">Vista previa</h3>
           <BrandingPreview
             businessName={form.business_name}
             primaryColor={form.primary_color}

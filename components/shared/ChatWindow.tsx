@@ -64,18 +64,18 @@ export function ChatWindow({
   }
 
   return (
-    <div className="flex h-[calc(100vh-12rem)] flex-col rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div className="flex h-[calc(100vh-12rem)] flex-col rounded-xl border border-gray-200/80 bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.04)]">
       {/* Header */}
       <div className="border-b border-gray-100 px-4 py-3">
         <p className="font-semibold text-gray-900">{patientName}</p>
-        <p className="text-xs text-gray-400">Chat en tiempo real</p>
+        <p className="text-sm text-gray-400">Chat en tiempo real</p>
       </div>
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {messages.length === 0 ? (
           <div className="flex h-full items-center justify-center">
-            <p className="text-sm text-gray-400">
+            <p className="text-base text-gray-400">
               Sin mensajes aún. ¡Empezá la conversación!
             </p>
           </div>
@@ -107,7 +107,7 @@ export function ChatWindow({
           type="button"
           onClick={handleSend}
           disabled={sending || !text.trim()}
-          className="bg-green-600 hover:bg-green-700 text-white"
+          className="bg-[#F97316] hover:bg-[#EA580C] text-white"
           size="icon"
         >
           <Send className="h-4 w-4" />

@@ -440,6 +440,7 @@ export const recipes = pgTable(
     carbs_per_serving: numeric('carbs_per_serving', { precision: 6, scale: 2 }),
     fat_per_serving: numeric('fat_per_serving', { precision: 6, scale: 2 }),
     image_url: text('image_url'),
+    category: text('category'),
     tags: text('tags').array(),
     is_public: boolean('is_public').notNull().default(false),
     created_at: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -462,6 +463,20 @@ export const recipeIngredients = pgTable(
     sort_order: integer('sort_order').notNull().default(0),
   },
   (t) => [index('recipe_ingredients_recipe_id_idx').on(t.recipe_id)]
+)
+
+export const recipeExchanges = pgTable(
+  'recipe_exchanges',
+  {
+    id: uuid('id').primaryKey().default(sql`uuid_generate_v4()`),
+    recipe_id: uuid('recipe_id')
+      .notNull()
+      .references(() => recipes.id, { onDelete: 'cascade' }),
+    group_code: text('group_code').notNull(),
+    exchange_count: numeric('exchange_count', { precision: 5, scale: 1 }).notNull().default('0'),
+    sort_order: integer('sort_order').notNull().default(0),
+  },
+  (t) => [index('recipe_exchanges_recipe_id_idx').on(t.recipe_id)]
 )
 
 export const appointments = pgTable(
